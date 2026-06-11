@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mening profilim – Med Clinic</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      .profile-header {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+      }
+      .profile-avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, #bfdbfe, #3b82f6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        font-weight: bold;
+        color: #fff;
+        border: 4px solid #fff;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      }
+      .profile-layout {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 1.5rem;
+      }
+      .card-header-flex {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+      }
+      .btn-danger-soft {
+        background-color: #fee2e2;
+        color: #ef4444;
+        border: 1px solid #fca5a5;
+        padding: 0.25rem 0.5rem;
+        border-radius: 0.375rem;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .btn-danger-soft:hover {
+        background-color: #ef4444;
+        color: white;
+      }
+      .hidden {
+        display: none !important;
+      }
+      @media (max-width: 992px) {
+        .profile-layout {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body class="page">
+    <header class="top-nav">
+      <div class="top-nav-inner">
+        <a href="./index.html" class="brand">
+          <div class="brand-logo">MC</div>
+          <div>
+            <div class="brand-text-title">Med Clinic</div>
+            <div class="brand-text-sub">Raqamli tibbiyot ekotizimi</div>
+          </div>
+        </a>
+        <nav class="nav-links">
+          <a href="./index.html">Klinikalar</a>
+          <a href="./rooms.html">Palatalar</a>
+          <a href="./appointment.html">Onlayn qabul</a>
+          <a href="./contact.html">Aloqa</a>
+          <a href="./profile.html" class="active" id="navProfileLink" style="font-weight: 600; color: var(--primary);">Profilim</a>
+        </nav>
+        
+        <div class="lang-switcher">
+          <a href="#" class="active">UZ</a>
+          <a href="#">EN</a>
+          <a href="#">RU</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <section class="section">
+        <div class="profile-header">
+          <div class="profile-avatar" id="avatarLetter">U</div>
+          <div>
+            <h1 class="section-title" id="userNameDisplay">Foydalanuvchi</h1>
+            <p class="section-subtitle" id="userPhoneDisplay">Shaxsiy ma'lumotlar va boshqaruv paneli</p>
+          </div>
+        </div>
+
+        <div class="profile-layout">
+          <aside>
+            <div class="card">
+              <div class="card-header-flex">
+                <h2 class="card-title" style="margin-bottom: 0;">Ma'lumotlar</h2>
+                <button type="button" class="btn btn-outline" id="btnEditProfile" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;">Tahrirlash</button>
+              </div>
+              
+              <form id="profileForm">
+                <div class="field">
+                  <label for="profName">Ism</label>
+                  <input type="text" id="profName" class="field-input" disabled required />
+                </div>
+                <div class="field">
+                  <label for="profSurname">Familiya</label>
+                  <input type="text" id="profSurname" class="field-input" disabled required />
+                </div>
+                <div class="field">
+                  <label for="profPassport">Pasport / ID seriya va raqami</label>
+                  <input type="text" id="profPassport" class="field-input" disabled required placeholder="AA1234567" maxLength="9" style="text-transform: uppercase;" />
+                </div>
+                <div class="field">
+                  <label for="profPhone">Telefon raqam</label>
+                  <input type="tel" id="profPhone" class="field-input" disabled style="background-color: #f3f4f6;" />
+                </div>
+                
+                <div id="actionButtons" class="hidden" style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                  <button type="submit" id="btnSaveProfile" class="btn btn-primary" style="flex: 1;">Saqlash</button>
+                  <button type="button" id="btnCancelEdit" class="btn btn-outline" style="flex: 1;">Bekor qilish</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">Parolni o'zgartirish</h2>
+              <form id="passwordForm" style="margin-top: 1rem;">
+                <div class="field">
+                  <label for="oldPass">Eski parol</label>
+                  <input type="password" id="oldPass" class="field-input" placeholder="********" required />
+                </div>
+                <div class="field">
+                  <label for="newPass">Yangi parol</label>
+                  <input type="password" id="newPass" class="field-input" placeholder="Kamida 8 ta belgi, Katta harf" required />
+                </div>
+                <button type="submit" class="btn btn-outline" style="width: 100%; margin-top: 0.5rem;">Parolni yangilash</button>
+              </form>
+            </div>
+
+            <div class="card" style="border-color: #fecaca;">
+              <h2 class="card-title" style="color: var(--danger);">Sessiyani tugatish</h2>
+              <button id="btnLogout" class="btn btn-outline" style="width: 100%; border-color: var(--danger); color: var(--danger);">Hisobdan chiqish</button>
+            </div>
+          </aside>
+
+          <section>
+            <div class="card">
+              <h2 class="card-title">Mening onlayn qabullarim (Bronlar)</h2>
+              <table class="table-like">
+                <thead>
+                  <tr>
+                    <th>Klinika va Shifokor</th>
+                    <th>Xizmat turi</th>
+                    <th>Sana va Vaqt</th>
+                    <th>Holat</th>
+                    <th>Amal</th>
+                  </tr>
+                </thead>
+                <tbody id="myAppointmentsTable"></tbody>
+              </table>
+            </div>
+
+            <div class="card" style="margin-top: 1.5rem;">
+              <h2 class="card-title">Mening band qilgan palatalarim</h2>
+              <table class="table-like">
+                <thead>
+                  <tr>
+                    <th>Palata turi</th>
+                    <th>Kelish sanasi</th>
+                    <th>Muddati</th>
+                    <th>Umumiy xarajat</th>
+                    <th>Amal</th>
+                  </tr>
+                </thead>
+                <tbody id="myRoomsTable">
+                  </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <div class="page-footer-inner">
+        <span>© Med Clinic platformasi. Barcha huquqlar himoyalangan.</span>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const isLoggedIn = localStorage.getItem('isLoggedIn');
+        if (!isLoggedIn || isLoggedIn !== 'true') {
+          window.location.href = './login.html';
+          return;
+        }
+
+        let user = JSON.parse(localStorage.getItem('medClinicUser')) || {};
+        
+        const elName = document.getElementById('profName');
+        const elSurname = document.getElementById('profSurname');
+        const elPassport = document.getElementById('profPassport');
+        const elPhone = document.getElementById('profPhone');
+        const elDisplay = document.getElementById('userNameDisplay');
+        const elPhoneDisplay = document.getElementById('userPhoneDisplay');
+        const elAvatar = document.getElementById('avatarLetter');
+        const myAppointmentsTable = document.getElementById('myAppointmentsTable');
+        const myRoomsTable = document.getElementById('myRoomsTable');
+
+        const btnEdit = document.getElementById('btnEditProfile');
+        const actionButtons = document.getElementById('actionButtons');
+        const btnCancel = document.getElementById('btnCancelEdit');
+
+        function initProfile() {
+          elName.value = user.name || '';
+          elSurname.value = user.surname || '';
+          elPassport.value = user.passport || '';
+          elPhone.value = user.phone || '';
+          
+          if (user.name) {
+            elDisplay.textContent = `${user.name} ${user.surname || ''}`;
+            elAvatar.textContent = user.name.charAt(0).toUpperCase();
+          }
+          if (user.phone) {
+            elPhoneDisplay.textContent = `Telefon raqam: ${user.phone}`;
+          }
+
+          renderUserAppointments();
+          renderUserRooms(); // Palatalarni render qilish
+        }
+
+        function renderUserAppointments() {
+          const allAppointments = JSON.parse(localStorage.getItem('appointmentsList')) || [];
+          const userPassport = (user.passport || "").trim().toUpperCase();
+          const myApps = allAppointments.filter(app => app.passport && app.passport.trim().toUpperCase() === userPassport);
+
+          if (myApps.length === 0) {
+            myAppointmentsTable.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 1.5rem;">Sizda joriy onlayn bronlar mavjud emas.</td></tr>`;
+            return;
+          }
+
+          myAppointmentsTable.innerHTML = myApps.map(app => `
+            <tr>
+              <td><strong>${app.clinic}</strong><br><small>Shifokor: ${app.doctor}</small></td>
+              <td>${app.service}</td>
+              <td>${app.date}<br><span class="tag" style="background: var(--primary-soft); color: var(--primary);">${app.time}</span></td>
+              <td><span class="tag">${app.status || 'Tasdiqlangan'}</span></td>
+              <td><button class="btn-danger-soft" onclick="cancelAppointment('${app.id}')">Bekor qilish</button></td>
+            </tr>
+          `).join('');
+        }
+
+        // PALATALARNI RENDER QILISH FUNKSIYASI
+        function renderUserRooms() {
+          const allRoomBookings = JSON.parse(localStorage.getItem('roomBookingsList')) || [];
+          const userPassport = (user.passport || "").trim().toUpperCase();
+          const myRooms = allRoomBookings.filter(room => room.passport && room.passport.trim().toUpperCase() === userPassport);
+
+          if (myRooms.length === 0) {
+            myRoomsTable.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 1.5rem;">Sizda band qilingan palatalar mavjud emas.</td></tr>`;
+            return;
+          }
+
+          myRoomsTable.innerHTML = myRooms.map(room => `
+            <tr>
+              <td><strong>${room.roomType}</strong></td>
+              <td>${room.startDate}</td>
+              <td>${room.duration} kun</td>
+              <td><span style="font-weight:600; color:var(--primary);">${room.totalPrice.toLocaleString()} so'm</span></td>
+              <td><button class="btn-danger-soft" onclick="cancelRoomBooking('${room.id}')">Bekor qilish</button></td>
+            </tr>
+          `).join('');
+        }
+
+        btnEdit.addEventListener('click', () => toggleEdit(true));
+        btnCancel.addEventListener('click', () => { initProfile(); toggleEdit(false); });
+
+        function toggleEdit(isEditing) {
+          elName.disabled = !isEditing;
+          elSurname.disabled = !isEditing;
+          elPassport.disabled = !isEditing;
+          if (isEditing) {
+            btnEdit.classList.add('hidden');
+            actionButtons.classList.remove('hidden');
+          } else {
+            btnEdit.remove('hidden');
+            btnEdit.classList.remove('hidden');
+            actionButtons.classList.add('hidden');
+          }
+        }
+
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+          e.preventDefault();
+          user.name = elName.value.trim();
+          user.surname = elSurname.value.trim();
+          user.passport = elPassport.value.trim().toUpperCase();
+          localStorage.setItem('medClinicUser', JSON.stringify(user));
+          toggleEdit(false);
+          initProfile();
+          alert("Profil muvaffaqiyatli saqlandi!");
+        });
+
+        // Navbatni bekor qilish
+        window.cancelAppointment = function(appointmentId) {
+          if (confirm("Ushbu onlayn bronni bekor qilmoqchimisiz?")) {
+            let allApps = JSON.parse(localStorage.getItem('appointmentsList')) || [];
+            allApps = allApps.filter(app => app.id !== appointmentId);
+            localStorage.setItem('appointmentsList', JSON.stringify(allApps));
+            renderUserAppointments();
+          }
+        };
+
+        // Palata bronini bekor qilish
+        window.cancelRoomBooking = function(bookingId) {
+          if (confirm("Ushbu palata bandini bekor qilmoqchimisiz?")) {
+            let allRooms = JSON.parse(localStorage.getItem('roomBookingsList')) || [];
+            allRooms = allRooms.filter(room => room.id !== bookingId);
+            localStorage.setItem('roomBookingsList', JSON.stringify(allRooms));
+            renderUserRooms();
+            alert("Palata bandi bekor qilindi.");
+          }
+        };
+
+        // Parol o'zgartirish
+        document.getElementById('passwordForm').addEventListener('submit', function(e) {
+          e.preventDefault();
+          const oldPass = document.getElementById('oldPass').value;
+          const newPass = document.getElementById('newPass').value;
+          if (oldPass !== user.password) { alert("Eski parol noto'g'ri!"); return; }
+          if (newPass.length < 8 || !/[A-Z]/.test(newPass)) { alert("Parol talabga javob bermaydi!"); return; }
+          user.password = newPass;
+          localStorage.setItem('medClinicUser', JSON.stringify(user));
+          alert("Parol yangilandi!");
+          this.reset();
+        });
+
+        document.getElementById('btnLogout').addEventListener('click', () => {
+          if (confirm("Chiqmoqchimisiz?")) { localStorage.removeItem('isLoggedIn'); window.location.href = './index.html'; }
+        });
+
+        initProfile();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aloqa – Klinikalar bilan bog‘lanish</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="page">
+    <header class="top-nav">
+      <div class="top-nav-inner">
+        <a href="./index.html" class="brand">
+          <div class="brand-logo">MC</div>
+          <div>
+            <div class="brand-text-title">Med Clinic</div>
+            <div class="brand-text-sub">Raqamli tibbiyot ekotizimi</div>
+          </div>
+        </a>
+        <nav class="nav-links">
+          <a href="./index.html">Klinikalar</a>
+          <a href="./rooms.html">Palatalar</a>
+          <a href="./appointment.html">Onlayn qabul</a>
+          <a href="./contact.html">Aloqa</a>
+          <a href="./profile.html" id="navProfileLink" style="font-weight: 600; color: var(--primary);">Profilim</a>
+        </nav>
+        
+        <div class="lang-switcher">
+          <a href="#" class="active">UZ</a>
+          <a href="#">EN</a>
+          <a href="#">RU</a>
+        </div>
+      </div>
+    </header>
+    <script>
+       // Navbarni tekshirish
+      document.addEventListener("DOMContentLoaded", () => {
+      const isLoggedIn = localStorage.getItem('isLoggedIn');
+      const profileLink = document.getElementById('navProfileLink');
+  
+      if (profileLink) {
+      if (!isLoggedIn) {
+      // Agar kirmagan bo'lsa -> Login sahifasiga yo'naltirish
+      profileLink.textContent = "Kirish";
+      profileLink.href = "./login.html";
+      } else {
+      // Agar kirgan bo'lsa -> Profilga + foydalanuvchi ismini ko'rsatish (ixtiyoriy)
+      const user = JSON.parse(localStorage.getItem('medClinicUser'));
+      if (user && user.name) {
+         // Masalan: Profilim (Aziz)
+         profileLink.textContent = `Profilim (${user.name})`; 
+        }
+      }
+    }
+    });
+    </script>
+    <main class="page-main">
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Klinikalar bilan aloqa</h1>
+            <p class="section-subtitle">
+              Har bir klinika uchun alohida telefon raqami, manzil, elektron
+              pochta va Google xarita oynasi mavjud.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div>
+            <!-- 8 clinics contacts -->
+            <article class="card contact-card">
+              <h2 class="card-title">Sunrise Diagnostika Markazi</h2>
+              <div class="contact-row">
+                <span>Telefon: +998 71 200 11 01</span>
+                <span>Manzil: Yunusobod 7-mavze, Toshkent</span>
+                <span>Email: sunrise@medclinic.uz</span>
+              </div>
+            </article>
+
+            <article class="card contact-card">
+              <h2 class="card-title">City Care Oilaviy Klinikasi</h2>
+              <div class="contact-row">
+                <span>Telefon: +998 71 210 22 02</span>
+                <span>Manzil: Chilonzor 5-daha, Toshkent</span>
+                <span>Email: citycare@medclinic.uz</span>
+              </div>
+            </article>
+
+            <article class="card contact-card">
+              <h2 class="card-title">Premium Cardio Klinikasi</h2>
+              <div class="contact-row">
+                <span>Telefon: +998 71 230 33 03</span>
+                <span>Manzil: Yakkasaroy ko‘chasi 14, Toshkent</span>
+                <span>Email: premiumcardio@medclinic.uz</span>
+              </div>
+            </article>
+
+            <article class="card contact-card">
+              <h2 class="card-title">Pediatric Hope Markazi</h2>
+              <div class="contact-row">
+                <span>Telefon: +998 71 240 44 04</span>
+                <span>Manzil: Sergeli-6 mavze, Toshkent</span>
+                <span>Email: pediatrichope@medclinic.uz</span>
+              </div>
+            </article>
+
+            <article class="card contact-card">
+              <h2 class="card-title">NeoVision Ko‘z Klinikasi</h2>
+              <div class="contact-row">
+                <span>Telefon: +998 71 260 55 05</span>
+                <span>Manzil: Mirzo Ulug‘bek ko‘chasi 28, Toshkent</span>
+                <span>Email: neovision@medclinic.uz</span>
+              </div>
+            </article>
+
+            <article class="card contact-card">
+              <h2 class="card-title">OrthoLine Ortopediya Markazi</h2>
+              <div class="contact-row">
+                <span>Telefon: +998 71 270 66 06</span>
+                <span>Manzil: Olmazor tumani, Qoraqamish ko‘chasi</span>
+                <span>Email: ortholine@medclinic.uz</span>
+              </div>
+            </article>
+
+            <article class="card contact-card">
+              <h2 class="card-title">Harmony Mental Health Markazi</h2>
+              <div class="contact-row">
+                <span>Telefon: +998 71 280 77 07</span>
+                <span>Manzil: Shayxontohur, Labihovuz ko‘chasi</span>
+                <span>Email: harmony@medclinic.uz</span>
+              </div>
+            </article>
+
+            <article class="card contact-card">
+              <h2 class="card-title">Smart Women Sog‘liq Markazi</h2>
+              <div class="contact-row">
+                <span>Telefon: +998 71 290 88 08</span>
+                <span>Manzil: Bektemir tumani, Mustaqillik ko‘chasi</span>
+                <span>Email: smartwomen@medclinic.uz</span>
+              </div>
+            </article>
+          </div>
+
+          <aside>
+            <div class="card">              
+              <div class="map-placeholder">
+                Sunrise Diagnostika Markazi – Google xarita oynasi
+              </div>
+              <div class="map-placeholder">
+                City Care Oilaviy Klinikasi – Google xarita oynasi
+              </div>
+              <div class="map-placeholder">
+                Premium Cardio Klinikasi – Google xarita oynasi
+              </div>
+              <div class="map-placeholder">
+                Pediatric Hope Markazi – Google xarita oynasi
+              </div>
+              <div class="map-placeholder">
+                NeoVision Ko‘z Klinikasi – Google xarita oynasi
+              </div>
+              <div class="map-placeholder">
+                OrthoLine Ortopediya Markazi – Google xarita oynasi
+              </div>
+              <div class="map-placeholder">
+                Harmony Mental Health Markazi – Google xarita oynasi
+              </div>
+              <div class="map-placeholder">
+                Smart Women Sog‘liq Markazi – Google xarita oynasi
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <div class="page-footer-inner">
+        <span>© Med Clinic platformasi. Barcha huquqlar himoyalangan.</span>
+        <span>Til: O‘zbekcha</span>
+      </div>
+    </footer>
+  </body>
+</html>
+
+

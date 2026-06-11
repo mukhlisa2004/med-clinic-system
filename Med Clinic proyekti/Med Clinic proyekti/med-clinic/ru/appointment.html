@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Онлайн‑запись – Система бронирования на 15 минут</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="page">
+    <header class="top-nav">
+      <div class="top-nav-inner">
+        <a href="./index.html" class="brand">
+          <div class="brand-logo">MC</div>
+          <div>
+            <div class="brand-text-title">Med Clinic</div>
+            <div class="brand-text-sub">Цифровая экосистема здоровья</div>
+          </div>
+        </a>
+        <nav class="nav-links">
+          <a href="./index.html">Клиники</a>
+          <a href="./rooms.html">Палаты</a>
+          <a href="./appointment.html" class="active">Онлайн‑запись</a>
+          <a href="./contact.html">Контакты</a>
+        </nav>
+        <div class="lang-switcher">
+          <a href="../uz/appointment.html">UZ</a>
+          <a href="../en/appointment.html">EN</a>
+          <a href="../ru/appointment.html" class="active">RU</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Забронировать онлайн‑запись</h1>
+            <p class="section-subtitle">
+              Записи визуальные и структурированы по 15‑минутным блокам.
+              Следуйте шагам ниже.
+            </p>
+          </div>
+          <span class="badge-pill">Визуальный интерфейс бронирования (без бэкенда)</span>
+        </div>
+
+        <div class="card">
+          <div class="steps">
+            <span class="step">1. Выбрать клинику</span>
+            <span class="step">2. Выбрать услугу</span>
+            <span class="step">3. Выбрать врача</span>
+            <span class="step">4. Серия паспорта</span>
+            <span class="step">5. Выбрать дату</span>
+            <span class="step">6. 15‑мин. интервал</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>Выберите клинику</label>
+              <div class="field-input">
+                Диагностический центр Sunrise (пример)
+              </div>
+            </div>
+            <div class="field">
+              <label>Выберите услугу</label>
+              <div class="field-input">ЭКГ сердца (пример)</div>
+            </div>
+            <div class="field">
+              <label>Выберите врача</label>
+              <div class="field-input">Дилором Кодирова (кардиолог)</div>
+            </div>
+            <div class="field">
+              <label>Серия паспорта</label>
+              <div class="field-input">AA 1234567</div>
+            </div>
+            <div class="field">
+              <label>Выберите дату</label>
+              <div class="field-input">2025‑01‑20 (пример даты)</div>
+            </div>
+            <div class="field">
+              <label>Временной диапазон дня</label>
+              <div class="field-input">09:00 – 12:00 (15‑мин. блоки)</div>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top: 1rem">
+            <label>Выберите 15‑минутный интервал</label>
+            <div class="slots-grid">
+              <div class="slot booked">09:00</div>
+              <div class="slot free">09:15</div>
+              <div class="slot booked">09:30</div>
+              <div class="slot free">09:45</div>
+              <div class="slot free">10:00</div>
+              <div class="slot booked">10:15</div>
+              <div class="slot free">10:30</div>
+              <div class="slot free">10:45</div>
+              <div class="slot booked">11:00</div>
+              <div class="slot free">11:15</div>
+              <div class="slot free">11:30</div>
+              <div class="slot booked">11:45</div>
+            </div>
+          </div>
+
+          <div class="appointment-actions">
+            <button class="btn btn-primary">Забронировать запись</button>
+            <button class="btn btn-outline">Изменить дату/время</button>
+            <button class="btn btn-danger">Отменить запись</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <div class="page-footer-inner">
+        <span>© Платформа Med Clinic. Все права защищены.</span>
+        <span>Язык: Русский</span>
+      </div>
+    </footer>
+  </body>
+</html>
+
+

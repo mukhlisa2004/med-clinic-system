@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Med Clinic – Ko‘p tilli tibbiyot platformasi</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="page">
+    <header class="top-nav">
+      <div class="top-nav-inner">
+        <a href="./index.html" class="brand">
+          <div class="brand-logo">MC</div>
+          <div>
+            <div class="brand-text-title">Med Clinic</div>
+            <div class="brand-text-sub">Raqamli tibbiyot ekotizimi</div>
+          </div>
+        </a>
+        <nav class="nav-links">
+          <a href="./index.html">Klinikalar</a>
+          <a href="./rooms.html">Palatalar</a>
+          <a href="./appointment.html">Onlayn qabul</a>
+          <a href="./contact.html">Aloqa</a>
+          <a href="./profile.html" id="navProfileLink" style="font-weight: 600; color: var(--primary);">Profilim</a>
+        </nav>
+        
+        <div class="lang-switcher">
+          <a href="#" class="active">UZ</a>
+          <a href="#">EN</a>
+          <a href="#">RU</a>
+        </div>
+      </div>
+    </header>
+      <script>
+      // Navbarni tekshirish
+document.addEventListener("DOMContentLoaded", () => {
+  const isLoggedIn = localStorage.getItem('isLoggedIn');
+  const profileLink = document.getElementById('navProfileLink');
+  
+  if (profileLink) {
+    if (!isLoggedIn) {
+      // Agar kirmagan bo'lsa -> Login sahifasiga yo'naltirish
+      profileLink.textContent = "Kirish";
+      profileLink.href = "./login.html";
+    } else {
+      // Agar kirgan bo'lsa -> Profilga + foydalanuvchi ismini ko'rsatish (ixtiyoriy)
+      const user = JSON.parse(localStorage.getItem('medClinicUser'));
+      if (user && user.name) {
+         // Masalan: Profilim (Aziz)
+         profileLink.textContent = `Profilim (${user.name})`; 
+      }
+    }
+  }
+});
+    </script>
+    <main class="page-main">
+      <section class="hero">
+        <div class="hero-inner">
+          <div>
+            <div class="badge">24/7 onlayn tibbiy xizmat</div>
+            <h1 class="hero-title">
+              Shahar bo‘ylab eng ishonchli 10 ta klinikani tanlang
+            </h1>
+            <p class="hero-subtitle">
+              Malakali shifokorlar, zamonaviy diagnostika va qulay onlayn
+              navbat. Barcha jarayonlar – bitta platformada.
+            </p>
+            <div class="hero-stats">
+              <div class="hero-stat">120+ shifokor</div>
+              <div class="hero-stat">80 ta noyob xizmat</div>
+              <div class="hero-stat">15 daqiqalik qabul oralig‘i</div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-visual-blob">
+              <div class="hero-visual-inner">
+                <div class="hero-visual-row">
+                  <div class="hero-visual-pill">Real vaqt rejimida jadval</div>
+                  <div class="hero-visual-card"></div>
+                </div>
+                <div class="hero-visual-row">
+                  <div class="hero-visual-doctor"></div>
+                  <div class="hero-visual-tag">Onlayn navbat | 15 min</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Klinikalar ro‘yxati</h2>
+            <p class="section-subtitle">
+              Har bir klinikaning 10 tadan o‘ziga xos xizmati va alohida
+              mutaxassislar jamoasi mavjud.
+            </p>
+          </div>
+          <span class="badge-pill">Jami 8 ta klinika</span>
+        </div>
+
+        <div class="grid grid-4">
+          <!-- Clinic 1 -->
+          <article class="card">
+            <div class="card-header">
+              <div class="card-media">
+                <img src="../images/clinic-1.jpg" alt="Sunrise Diagnostika markazi" />
+              </div>
+              <div>
+                <h3 class="card-title">Sunrise Diagnostika Markazi</h3>
+                <p class="clinic-location">Yunusobod, Toshkent shahri</p>
+                <p class="clinic-services">
+                  <strong>10 ta xizmat:</strong> yurak EKG, stress-test,
+                  laborator tahlillar, ultratovush, rentgen, profilaktik ko‘rik,
+                  diabet skriningi, o‘pka funksiyasi testi, yurak ultratovushi,
+                  qonda lipid profili.
+                </p>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="chip-row">
+                <span class="chip">Kardiologiya</span>
+                <span class="chip">Laboratoriya</span>
+              </div>
+              <a href="./clinic-details.html" class="btn btn-outline"
+                >Batafsil</a
+              >
+            </div>
+          </article>
+
+          <!-- Clinic 2 -->
+          <article class="card">
+            <div class="card-header">
+              <div class="card-media">
+                <img
+                  src="../images/clinic-2.jpg"
+                  alt="City Care Oilaviy klinikasi"
+                />
+              </div>
+              <div>
+                <h3 class="card-title">City Care Oilaviy Klinikasi</h3>
+                <p class="clinic-location">Chilonzor, Toshkent shahri</p>
+                <p class="clinic-services">
+                  <strong>10 ta xizmat:</strong> oilaviy shifokor ko‘rigi, bolalar
+                  vaksinatsiyasi, umumiy terapevt ko‘rigi, homiladorlikni
+                  kuzatish, surunkali kasalliklar boshqaruvi, ovqatlanish
+                  bo‘yicha maslahat, uy sharoitida ko‘rik, telekonsultatsiya,
+                  sog‘lom turmush dasturi, reabilitatsiya rejalashtirish.
+                </p>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="chip-row">
+                <span class="chip">Oilaviy tibbiyot</span>
+                <span class="chip">Pediatriya</span>
+              </div>
+              <a href="./clinic-details.html" class="btn btn-outline"
+                >Batafsil</a
+              >
+            </div>
+          </article>
+
+          <!-- Clinic 3 -->
+          <article class="card">
+            <div class="card-header">
+              <div class="card-media">
+                <img
+                  src="../images/clinic-3.jpg"
+                  alt="Premium Cardio Klinikasi"
+                />
+              </div>
+              <div>
+                <h3 class="card-title">Premium Cardio Klinikasi</h3>
+                <p class="clinic-location">Yakkasaroy, Toshkent shahri</p>
+                <p class="clinic-services">
+                  <strong>10 ta xizmat:</strong> yurak MRT, koronar KT,
+                  stess-ehokardiyografiya, yurak ritmini 24 soat kuzatish,
+                  arterial bosim monitoringi, yurak jarrohligi bo‘yicha
+                  maslahat, yurak reabilitatsiyasi, antiaritimik terapiya
+                  rejalashtirish, yurak shuntlashdan keyingi kuzatuv, yurak
+                  xavflilik bahosi.
+                </p>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="chip-row">
+                <span class="chip">Kardiologiya</span>
+                <span class="chip">Diagnostika</span>
+              </div>
+              <a href="./clinic-details.html" class="btn btn-outline"
+                >Batafsil</a
+              >
+            </div>
+          </article>
+
+          <!-- Clinic 4 -->
+          <article class="card">
+            <div class="card-header">
+              <div class="card-media">
+                <img src="../images/clinic-4.jpg" alt="Pediatric Hope markazi" />
+              </div>
+              <div>
+                <h3 class="card-title">Pediatric Hope Markazi</h3>
+                <p class="clinic-location">Sergeli, Toshkent shahri</p>
+                <p class="clinic-services">
+                  <strong>10 ta xizmat:</strong> neonatologiya ko‘rigi, bolalar
+                  nevrologiyasi, nutq terapevti maslahatlari, rivojlanish
+                  skriningi, bolalar allergologiyasi, bolalar gastroenterologiyasi,
+                  bolalar kardiologiyasi, bolalar psixologi, erta aralashuv
+                  dasturi, maktabgacha tibbiy tayyorgarlik.
+                </p>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="chip-row">
+                <span class="chip">Pediatriya</span>
+                <span class="chip">Rivojlanish</span>
+              </div>
+              <a href="./clinic-details.html" class="btn btn-outline"
+                >Batafsil</a
+              >
+            </div>
+          </article>
+
+          <!-- Clinic 5 -->
+          <article class="card">
+            <div class="card-header">
+              <div class="card-media">
+                <img
+                  src="../images/clinic-5.jpg"
+                  alt="NeoVision Ko‘z klinikasi"
+                />
+              </div>
+              <div>
+                <h3 class="card-title">NeoVision Ko‘z Klinikasi</h3>
+                <p class="clinic-location">Mirzo Ulug‘bek tumani</p>
+                <p class="clinic-services">
+                  <strong>10 ta xizmat:</strong> lazer ko‘rish tuzatish,
+                  katarakta diagnostikasi, glaukoma nazorati, retina
+                  tomografiyasi, bolalar ko‘rish skriningi, kompyuter ko‘ruv
+                  sindromi bahosi, kontakt linzalar tanlash, ko‘rish gigiyenasi
+                  bo‘yicha trening, ko‘z jarrohligi bo‘yicha maslahat, operatsiya
+                  oldi ko‘rik.
+                </p>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="chip-row">
+                <span class="chip">Oftalmologiya</span>
+                <span class="chip">Lazer</span>
+              </div>
+              <a href="./clinic-details.html" class="btn btn-outline"
+                >Batafsil</a
+              >
+            </div>
+          </article>
+
+          <!-- Clinic 6 -->
+          <article class="card">
+            <div class="card-header">
+              <div class="card-media">
+                <img src="../images/clinic-6.jpg" alt="OrthoLine Ortopediya markazi" />
+              </div>
+              <div>
+                <h3 class="card-title">OrthoLine Ortopediya Markazi</h3>
+                <p class="clinic-location">Olmazor, Toshkent shahri</p>
+                <p class="clinic-services">
+                  <strong>10 ta xizmat:</strong> bo‘g‘im MRT tekshiruvi, sport
+                  jarohatlari bahosi, reabilitatsiya mashg‘ulotlari rejalari,
+                  umurtqa pog‘onasi tekshiruvi, ortopedik insole tanlash, suyak
+                  zichligi o‘lchovi, travmatolog ko‘rigi, bo‘g‘im inʼyektsiyasi
+                  rejalashtirish, protezlash uchun tayyorgarlik, yassi oyoqlik
+                  diagnostikasi.
+                </p>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="chip-row">
+                <span class="chip">Ortopediya</span>
+                <span class="chip">Sport tibbiyoti</span>
+              </div>
+              <a href="./clinic-details.html" class="btn btn-outline"
+                >Batafsil</a
+              >
+            </div>
+          </article>
+
+          <!-- Clinic 7 -->
+          <article class="card">
+            <div class="card-header">
+              <div class="card-media">
+                <img
+                  src="../images/clinic-7.jpg"
+                  alt="Harmony Mental Health markazi"
+                />
+              </div>
+              <div>
+                <h3 class="card-title">Harmony Mental Health Markazi</h3>
+                <p class="clinic-location">Shayxontohur, Toshkent shahri</p>
+                <p class="clinic-services">
+                  <strong>10 ta xizmat:</strong> individual psixoterapiya,
+                  oilaviy maslahat, ish stressini boshqarish, uyqu gigiyenasi
+                  dasturi, tashvish buzilishlari bo‘yicha terapiya, depressiya
+                  baholash, onlayn psixolog konsultatsiyasi, bolalar psixoterapiyasi,
+                  mindfulness treningi, ruhiy sog‘liq bo‘yicha guruh mashg‘uloti.
+                </p>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="chip-row">
+                <span class="chip">Psixologiya</span>
+                <span class="chip">Onlayn xizmat</span>
+              </div>
+              <a href="./clinic-details.html" class="btn btn-outline"
+                >Batafsil</a
+              >
+            </div>
+          </article>
+
+          <!-- Clinic 8 -->
+          <article class="card">
+            <div class="card-header">
+              <div class="card-media">
+                <img
+                  src="../images/clinic-8.jpg"
+                  alt="Smart Women Sog‘liq markazi"
+                />
+              </div>
+              <div>
+                <h3 class="card-title">Smart Women Sog‘liq Markazi</h3>
+                <p class="clinic-location">Bektemir, Toshkent shahri</p>
+                <p class="clinic-services">
+                  <strong>10 ta xizmat:</strong> ginekologik ko‘rik, homiladorlik
+                  skriningi, onkologik tekshiruv, gormonal holat tahlili,
+                  menopauza boshqaruvi, ayollar yurak xavfi bahosi, onalikka
+                  tayyorgarlik dasturi, emizikli onalar bo‘yicha maslahat,
+                  son-suyak zichligi tekshiruvi, ayollar sog‘lom turmush
+                  dasturi.
+                </p>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="chip-row">
+                <span class="chip">Ginekologiya</span>
+                <span class="chip">Profilaktika</span>
+              </div>
+              <a href="./clinic-details.html" class="btn btn-outline"
+                >Batafsil</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <div class="page-footer-inner">
+        <span>© Med Clinic platformasi. Barcha huquqlar himoyalangan.</span>
+        <span>Til: O‘zbekcha</span>
+      </div>
+    </footer>
+  </body>
+</html>
+
+

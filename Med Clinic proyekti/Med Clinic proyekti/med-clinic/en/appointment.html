@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online appointment – 15-minute booking system</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="page">
+    <header class="top-nav">
+      <div class="top-nav-inner">
+        <a href="./index.html" class="brand">
+          <div class="brand-logo">MC</div>
+          <div>
+            <div class="brand-text-title">Med Clinic</div>
+            <div class="brand-text-sub">Digital healthcare ecosystem</div>
+          </div>
+        </a>
+        <nav class="nav-links">
+          <a href="./index.html">Clinics</a>
+          <a href="./rooms.html">Rooms</a>
+          <a href="./appointment.html" class="active">Online appointment</a>
+          <a href="./contact.html">Contact</a>
+        </nav>
+        <div class="lang-switcher">
+          <a href="../uz/appointment.html">UZ</a>
+          <a href="../en/appointment.html" class="active">EN</a>
+          <a href="../ru/appointment.html">RU</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Book an online appointment</h1>
+            <p class="section-subtitle">
+              Appointments are visual only and structured in 15‑minute blocks.
+              Follow the steps below.
+            </p>
+          </div>
+          <span class="badge-pill">Visual booking UI (no backend)</span>
+        </div>
+
+        <div class="card">
+          <div class="steps">
+            <span class="step">1. Select clinic</span>
+            <span class="step">2. Select service</span>
+            <span class="step">3. Select doctor</span>
+            <span class="step">4. Passport series</span>
+            <span class="step">5. Select date</span>
+            <span class="step">6. 15‑minute slot</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>Select clinic</label>
+              <div class="field-input">
+                Sunrise Diagnostic Center (sample)
+              </div>
+            </div>
+            <div class="field">
+              <label>Select service</label>
+              <div class="field-input">Heart ECG test (sample)</div>
+            </div>
+            <div class="field">
+              <label>Select doctor</label>
+              <div class="field-input">Dilorom Qodirova (cardiologist)</div>
+            </div>
+            <div class="field">
+              <label>Passport series</label>
+              <div class="field-input">AA 1234567</div>
+            </div>
+            <div class="field">
+              <label>Select date</label>
+              <div class="field-input">2025‑01‑20 (sample date)</div>
+            </div>
+            <div class="field">
+              <label>Daily time range</label>
+              <div class="field-input">09:00 – 12:00 (15‑minute blocks)</div>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top: 1rem">
+            <label>Select a 15‑minute slot</label>
+            <div class="slots-grid">
+              <div class="slot booked">09:00</div>
+              <div class="slot free">09:15</div>
+              <div class="slot booked">09:30</div>
+              <div class="slot free">09:45</div>
+              <div class="slot free">10:00</div>
+              <div class="slot booked">10:15</div>
+              <div class="slot free">10:30</div>
+              <div class="slot free">10:45</div>
+              <div class="slot booked">11:00</div>
+              <div class="slot free">11:15</div>
+              <div class="slot free">11:30</div>
+              <div class="slot booked">11:45</div>
+            </div>
+          </div>
+
+          <div class="appointment-actions">
+            <button class="btn btn-primary">Book appointment</button>
+            <button class="btn btn-outline">Change date/time</button>
+            <button class="btn btn-danger">Cancel appointment</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <div class="page-footer-inner">
+        <span>© Med Clinic platform. All rights reserved.</span>
+        <span>Language: English</span>
+      </div>
+    </footer>
+  </body>
+</html>
+
+

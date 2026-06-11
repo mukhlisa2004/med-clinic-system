@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yurak EKG tekshiruvi – Shifokor maʼlumotlari</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="page">
+    <header class="top-nav">
+      <div class="top-nav-inner">
+        <a href="./index.html" class="brand">
+          <div class="brand-logo">MC</div>
+          <div>
+            <div class="brand-text-title">Med Clinic</div>
+            <div class="brand-text-sub">Raqamli tibbiyot ekotizimi</div>
+          </div>
+        </a>
+        <nav class="nav-links">
+          <a href="./index.html">Klinikalar</a>
+          <a href="./rooms.html">Palatalar</a>
+          <a href="./appointment.html">Onlayn qabul</a>
+          <a href="./contact.html">Aloqa</a>
+          <a href="./profile.html" id="navProfileLink" style="font-weight: 600; color: var(--primary);">Profilim</a>
+        </nav>
+        
+        <div class="lang-switcher">
+          <a href="#" class="active">UZ</a>
+          <a href="#">EN</a>
+          <a href="#">RU</a>
+        </div>
+      </div>
+    </header>
+      <script>
+      // Navbarni tekshirish
+document.addEventListener("DOMContentLoaded", () => {
+  const isLoggedIn = localStorage.getItem('isLoggedIn');
+  const profileLink = document.getElementById('navProfileLink');
+  
+  if (profileLink) {
+    if (!isLoggedIn) {
+      // Agar kirmagan bo'lsa -> Login sahifasiga yo'naltirish
+      profileLink.textContent = "Kirish";
+      profileLink.href = "./login.html";
+    } else {
+      // Agar kirgan bo'lsa -> Profilga + foydalanuvchi ismini ko'rsatish (ixtiyoriy)
+      const user = JSON.parse(localStorage.getItem('medClinicUser'));
+      if (user && user.name) {
+         // Masalan: Profilim (Aziz)
+         profileLink.textContent = `Profilim (${user.name})`; 
+      }
+    }
+  }
+});
+    </script>
+    <main class="page-main">
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Yurak EKG tekshiruvi</h1>
+            <p class="section-subtitle">
+              Sunrise Diagnostika Markazida yurak faoliyatini tezkor va aniq
+              baholash xizmati.
+            </p>
+          </div>
+          <span class="badge-pill">Bitta xizmat – bitta shifokor</span>
+        </div>
+
+        <div class="two-column">
+          <article class="card">
+            <h2 class="card-title">Xizmat tavsifi</h2>
+            <p>
+              EKG tekshiruvi yurak mushaklari faoliyatini elektr signallari
+              orqali qayd etuvchi tezkor va og‘riqsiz diagnostika usulidir.
+            </p>
+            <p>
+              Ushbu xizmat orqali yurak ritm buzilishlari, o‘tkir yoki surunkali
+              ishemiya belgilari va o‘tkazuvchanlikdagi o‘zgarishlar erta
+              aniqlanishi mumkin.
+            </p>
+            <ul class="list">
+              <li>
+                <span class="list-label"> Xizmat davomiyligi: </span>
+                <span class="list-value">15 daqiqa</span>
+              </li>
+              <li>
+                <span class="list-label"> Klinikasi: </span>
+                <span class="list-value">Sunrise Diagnostika Markazi</span>
+              </li>
+              <li>
+                <span class="list-label"> Tavsiya etiladi: </span>
+                <span class="list-value">Ko‘krak qisilishi, nafas qisishi, tez yurak urishi bo‘lganda</span>
+              </li>
+            </ul>
+          </article>
+
+          <aside class="card">
+            <h2 class="card-title">Shifokor maʼlumotlari</h2>
+            <div class="doctor-profile">
+              <div class="doctor-photo"></div>
+              <div>
+                <div class="doctor-name">Dilorom Qodirova</div>
+                <div class="doctor-specialty">Kardiolog, EKG mutaxassisi</div>
+                <div class="doctor-meta">
+                  <div>
+                    <strong>Tajriba:</strong> 12 yil
+                  </div>
+                  <div>
+                    <strong>Malaka:</strong> MD, interventsion kardiologiya
+                  </div>
+                  <div>
+                    <strong>Ish kunlari:</strong> Dush – Shan
+                  </div>
+                  <div>
+                    <strong>Ish vaqti:</strong> 09:00–18:00
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="appointment-actions">
+              <a href="./appointment.html" class="btn btn-primary"
+                >Onlayn qabulga yozilish</a
+              >
+              <a href="./clinic-details.html" class="btn btn-outline"
+                >Klinika sahifasiga qaytish</a
+              >
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <div class="page-footer-inner">
+        <span>© Med Clinic platformasi. Barcha huquqlar himoyalangan.</span>
+        <span>Til: O‘zbekcha</span>
+      </div>
+    </footer>
+  </body>
+</html>
+
+

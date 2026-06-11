@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ADMIN ONLY – Med Clinic boshqaruv paneli</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      .btn-success-soft {
+        background-color: #d1fae5;
+        color: #065f46;
+        border: 1px solid #a7f3d0;
+        padding: 0.25rem 0.5rem;
+        border-radius: 0.375rem;
+        font-size: 0.8rem;
+        cursor: pointer;
+        margin-right: 0.25rem;
+        transition: all 0.2s;
+      }
+      .btn-success-soft:hover {
+        background-color: #065f46;
+        color: white;
+      }
+      .btn-danger-soft {
+        background-color: #fee2e2;
+        color: #991b1b;
+        border: 1px solid #fca5a5;
+        padding: 0.25rem 0.5rem;
+        border-radius: 0.375rem;
+        font-size: 0.8rem;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .btn-danger-soft:hover {
+        background-color: #991b1b;
+        color: white;
+      }
+      .admin-forms-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+      }
+      form {
+        background: #f9fafb;
+        padding: 1rem;
+        border-radius: var(--radius);
+        border: 1px solid var(--border-color);
+      }
+    </style>
+  </head>
+  <body class="page">
+    <header class="top-nav">
+      <div class="top-nav-inner">
+        <div class="brand">
+          <div class="brand-logo">MC</div>
+          <div>
+            <div class="brand-text-title">Med Clinic – Admin</div>
+            <div class="brand-text-sub">Tizim boshqaruv paneli</div>
+          </div>
+        </div>
+        <nav class="nav-links">
+          <a href="./admin-dashboard.html" class="active">Admin boshqaruv</a>
+          <a href="./index.html">Bosh sahifa</a>
+        </nav>
+        <div class="lang-switcher">
+          <a href="#" class="active">UZ</a>
+          <a href="#">EN</a>
+          <a href="#">RU</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <section class="section">
+        <div class="admin-banner">
+          <div>
+            <span class="admin-label">ADMIN ONLY</span> – Ushbu sahifa faqat
+            tizim administratorlari uchun mo‘ljallangan.
+          </div>
+          <span>Foydalanuvchi sahifalarida bu navigatsiya ko‘rinmaydi.</span>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-label">Jami bemorlar</div>
+            <div class="stat-value" id="statPatients">1 248</div>
+            <div class="stat-chip">Oxirgi 24 soatda +32</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Jami Bronlar</div>
+            <div class="stat-value" id="statAppointments">0</div>
+            <div class="stat-chip">Tizimdagi onlayn arizalar</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Jami palatalar</div>
+            <div class="stat-value">64</div>
+            <div class="stat-chip">Standard, Comfort, VIP</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Band palatalar</div>
+            <div class="stat-value" id="statBookedRooms">0</div>
+            <div class="stat-chip" id="statRoomRate">0% bandlik darajasi</div>
+          </div>
+        </div>
+
+        <div class="admin-layout" style="margin-top: 1.5rem">
+          <div>
+            <div class="card">
+              <h2 class="card-title" style="margin-bottom: 1rem;">Klinika / xizmat / shifokor qo‘shish</h2>
+              <div class="admin-forms-grid">
+                
+                <form id="formAddClinic">
+                  <h3 style="font-size: 0.95rem; font-weight: 600; color: var(--primary); margin-bottom: 0.5rem;">+ Klinika</h3>
+                  <div class="field">
+                    <label for="clinicName">Yangi klinika nomi</label>
+                    <input type="text" id="clinicName" class="field-input" required placeholder="Digital Health" />
+                  </div>
+                  <div class="field">
+                    <label for="clinicLocation">Joylashuvi</label>
+                    <input type="text" id="clinicLocation" class="field-input" required placeholder="Toshkent shahar" />
+                  </div>
+                  <button type="submit" class="btn btn-primary" style="margin-top: 0.6rem; width: 100%;">Qo‘shish</button>
+                </form>
+
+                <form id="formAddService">
+                  <h3 style="font-size: 0.95rem; font-weight: 600; color: var(--primary); margin-bottom: 0.5rem;">+ Xizmat</h3>
+                  <div class="field">
+                    <label for="serviceName">Yangi xizmat nomi</label>
+                    <input type="text" id="serviceName" class="field-input" required placeholder="Kardiolog ko'rigi" />
+                  </div>
+                  <div class="field">
+                    <label for="serviceClinic">Klinika</label>
+                    <select id="serviceClinic" class="field-input" required></select>
+                  </div>
+                  <button type="submit" class="btn btn-outline" style="margin-top: 0.6rem; width: 100%;">Qo‘shish</button>
+                </form>
+
+                <form id="formAddDoctor">
+                  <h3 style="font-size: 0.95rem; font-weight: 600; color: var(--primary); margin-bottom: 0.5rem;">+ Shifokor</h3>
+                  <div class="field">
+                    <label for="doctorName">F.I.Sh.</label>
+                    <input type="text" id="doctorName" class="field-input" required placeholder="Dr. Alimov A." />
+                  </div>
+                  <div class="field">
+                    <label for="doctorSpecialty">Mutaxassislik</label>
+                    <input type="text" id="doctorSpecialty" class="field-input" required placeholder="Kardiolog" />
+                  </div>
+                  <div class="field">
+                    <label for="doctorClinic">Klinikasi</label>
+                    <select id="doctorClinic" class="field-input" required></select>
+                  </div>
+                  <button type="submit" class="btn btn-outline" style="margin-top: 0.6rem; width: 100%;">Qo‘shish</button>
+                </form>
+
+                <form id="formUpdateSchedule">
+                  <h3 style="font-size: 0.95rem; font-weight: 600; color: var(--primary); margin-bottom: 0.5rem;">Jadvalni Yangilash</h3>
+                  <div class="field">
+                    <label for="scheduleDoctor">Shifokorni tanlang</label>
+                    <select id="scheduleDoctor" class="field-input" required></select>
+                  </div>
+                  <div class="field">
+                    <label for="scheduleTime">Ko‘rik vaqtlari (Slotlar)</label>
+                    <input type="text" id="scheduleTime" class="field-input" required placeholder="14:00, 14:30, 15:00" />
+                  </div>
+                  <button type="submit" class="btn btn-primary" style="margin-top: 0.6rem; width: 100%;">Yangilash</button>
+                </form>
+
+              </div>
+            </div>
+
+            <div class="card" style="margin-top: 1.2rem">
+              <h2 class="card-title">Onlayn bron qilingan qabullar arizalari</h2>
+              <table class="table-like">
+                <thead>
+                  <tr>
+                    <th>Bemor (Passport)</th>
+                    <th>Klinika / Shifokor</th>
+                    <th>Sana / Vaqt</th>
+                    <th>Holat</th>
+                    <th>Amallar</th>
+                  </tr>
+                </thead>
+                <tbody id="appointmentsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside>
+            <div class="card">
+              <h2 class="card-title">Shifokorlar bo‘yicha faol slotlar</h2>
+              <table class="table-like">
+                <thead>
+                  <tr>
+                    <th>Shifokor</th>
+                    <th>Klinika</th>
+                    <th>Slotlar</th>
+                  </tr>
+                </thead>
+                <tbody id="doctorsSlotsTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="card" style="margin-top: 1.2rem">
+              <h2 class="card-title">Tezkor boshqaruv</h2>
+              <div class="field">
+                <label>Klinika holati</label>
+                <div class="field-input" id="quickClinicsCount">0 ta faol klinika</div>
+              </div>
+              <div class="field">
+                <label>Faol xizmatlar</label>
+                <div class="field-input" id="quickServicesCount">0 ta noyob xizmat</div>
+              </div>
+              <div class="field">
+                <label>Faol shifokorlar</label>
+                <div class="field-input" id="quickDoctorsCount">0+ shifokor</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <div class="page-footer-inner">
+        <span>© Med Clinic admin paneli. Barcha huquqlar himoyalangan.</span>
+        <span>Til: O‘zbekcha</span>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // 1. Defolt ma'lumotlar bazasini tekshirish va o'rnatish
+        if (!localStorage.getItem("clinics")) {
+          const sampleClinics = [
+            { id: "c1", name: "Sunrise Diagnostika", location: "Chilonzor, Toshkent" },
+            { id: "c2", name: "Premium Cardio", location: "Yunusobod, Toshkent" },
+            { id: "c3", name: "NeoVision", location: "Mirzo Ulug'bek, Toshkent" }
+          ];
+          localStorage.setItem("clinics", JSON.stringify(sampleClinics));
+        }
+
+        if (!localStorage.getItem("services")) {
+          const sampleServices = [
+            { name: "Yurak EKG tekshiruvi", clinic: "Sunrise Diagnostika" },
+            { name: "Exokardiotokografiya", clinic: "Premium Cardio" }
+          ];
+          localStorage.setItem("services", JSON.stringify(sampleServices));
+        }
+
+        if (!localStorage.getItem("doctors")) {
+          const sampleDoctors = [
+            { name: "D. Qodirova", specialty: "Kardiolog", clinic: "Sunrise Diagnostika", slots: "09:00, 09:30, 11:00" },
+            { name: "A. Islomov", specialty: "Interventsion kardiolog", clinic: "Premium Cardio", slots: "10:15, 10:45" }
+          ];
+          localStorage.setItem("doctors", JSON.stringify(sampleDoctors));
+        }
+
+        // Global render funksiyasi
+        function updateDashboardUI() {
+          const clinics = JSON.parse(localStorage.getItem("clinics")) || [];
+          const services = JSON.parse(localStorage.getItem("services")) || [];
+          const doctors = JSON.parse(localStorage.getItem("doctors")) || [];
+          const appointments = JSON.parse(localStorage.getItem("appointmentsList")) || [];
+          const rooms = JSON.parse(localStorage.getItem("roomBookingsList")) || [];
+
+          // Select elementlarini to'ldirish
+          const selectServiceClinic = document.getElementById("serviceClinic");
+          const selectDoctorClinic = document.getElementById("doctorClinic");
+          const selectScheduleDoctor = document.getElementById("scheduleDoctor");
+
+          if(selectServiceClinic) {
+            selectServiceClinic.innerHTML = clinics.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+          }
+          if(selectDoctorClinic) {
+            selectDoctorClinic.innerHTML = clinics.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+          }
+          if(selectScheduleDoctor) {
+            selectScheduleDoctor.innerHTML = doctors.map(d => `<option value="${d.name}">${d.name} (${d.clinic})</option>`).join('');
+          }
+
+          // Tezkor boshqaruv va statistika sonlarini yangilash
+          document.getElementById("quickClinicsCount").textContent = `${clinics.length} ta faol klinika`;
+          document.getElementById("quickServicesCount").textContent = `${services.length} ta noyob xizmat`;
+          document.getElementById("quickDoctorsCount").textContent = `${doctors.length} ta shifokor`;
+          document.getElementById("statAppointments").textContent = appointments.length;
+          
+          // Palata statistikasi (Asosiy xonalarga qo'shimcha ravishda onlayn olinganlarni qo'shish)
+          const baseBookedRooms = 41; 
+          const currentBookedRooms = baseBookedRooms + rooms.length;
+          document.getElementById("statBookedRooms").textContent = currentBookedRooms;
+          const rate = Math.round((currentBookedRooms / 64) * 100);
+          document.getElementById("statRoomRate").textContent = `${rate}% bandlik darajasi`;
+
+          // Shifokorlar slotlari jadvalini render qilish
+          const doctorsSlotsTableBody = document.getElementById("doctorsSlotsTableBody");
+          if(doctorsSlotsTableBody) {
+            doctorsSlotsTableBody.innerHTML = doctors.map(d => `
+              <tr>
+                <td><strong>${d.name}</strong> <br><small style="color:var(--text-muted)">${d.specialty}</small></td>
+                <td>${d.clinic}</td>
+                <td><span style="color: var(--primary); font-weight:600;">${d.slots || 'Slot yo‘q'}</span></td>
+              </tr>
+            `).join('');
+          }
+
+          // Kelib tushgan onlayn bronlarni render qilish (Boshqaruv tugmalari bilan)
+          const appointmentsTableBody = document.getElementById("appointmentsTableBody");
+          if (appointmentsTableBody) {
+            if (appointments.length === 0) {
+              appointmentsTableBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding: 1.5rem;">Hozircha onlayn bronlar mavjud emas</td></tr>`;
+            } else {
+              appointmentsTableBody.innerHTML = appointments.map((app) => {
+                const currentStatus = app.status || 'Kutilmoqda';
+                let statusStyle = "background:#f3f4f6; color:#374151;";
+                if (currentStatus === 'Tasdiqlangan') statusStyle = "background:#d1fae5; color:#065f46;";
+                if (currentStatus === 'Rad etilgan') statusStyle = "background:#fee2e2; color:#991b1b;";
+
+                return `
+                  <tr>
+                    <td><span class="tag" style="background:#e0f2fe; color:#0369a1; font-weight:600;">${app.passport || "Noma'lum"}</span></td>
+                    <td><strong>${app.clinic || "-"}</strong><br><small>${app.doctor || "-"} (${app.service || "-"})</small></td>
+                    <td>${app.date || "-"} <br> <span class="tag" style="background:var(--primary-soft); color:var(--primary); font-size:0.8rem;">${app.time || "-"}</span></td>
+                    <td><span class="tag" style="${statusStyle}">${currentStatus}</span></td>
+                    <td>
+                      <button class="btn-success-soft" onclick="changeAppointmentStatus('${app.id}', 'Tasdiqlangan')" title="Tasdiqlash">✓</button>
+                      <button class="btn-danger-soft" onclick="changeAppointmentStatus('${app.id}', 'Rad etilgan')" title="Rad etish">✕</button>
+                    </td>
+                  </tr>
+                `;
+              }).join('');
+            }
+          }
+        }
+
+        // Bemor arizasi holatini o'zgartirish funksiyasi
+        window.changeAppointmentStatus = function(appId, newStatus) {
+          let appointments = JSON.parse(localStorage.getItem("appointmentsList")) || [];
+          appointments = appointments.map(app => {
+            if (app.id === appId) {
+              app.status = newStatus;
+            }
+            return app;
+          });
+          localStorage.setItem("appointmentsList", JSON.stringify(appointments));
+          updateDashboardUI();
+        };
+
+        // 2. Formlar bilan ishlash (Submit hodisalari)
+        
+        // Klinika qo'shish
+        document.getElementById("formAddClinic").addEventListener("submit", function(e) {
+          e.preventDefault();
+          const clinics = JSON.parse(localStorage.getItem("clinics")) || [];
+          const name = document.getElementById("clinicName").value.trim();
+          const location = document.getElementById("clinicLocation").value.trim();
+
+          clinics.push({ id: "c_" + Date.now(), name, location });
+          localStorage.setItem("clinics", JSON.stringify(clinics));
+          alert("Yangi klinika muvaffaqiyatli qo‘shildi!");
+          this.reset();
+          updateDashboardUI();
+        });
+
+        // Xizmat qo'shish
+        document.getElementById("formAddService").addEventListener("submit", function(e) {
+          e.preventDefault();
+          const services = JSON.parse(localStorage.getItem("services")) || [];
+          const name = document.getElementById("serviceName").value.trim();
+          const clinic = document.getElementById("serviceClinic").value;
+
+          services.push({ name, clinic });
+          localStorage.setItem("services", JSON.stringify(services));
+          alert("Yangi xizmat muvaffaqiyatli ro‘yxatga olindi!");
+          this.reset();
+          updateDashboardUI();
+        });
+
+        // Shifokor qo'shish
+        document.getElementById("formAddDoctor").addEventListener("submit", function(e) {
+          e.preventDefault();
+          const doctors = JSON.parse(localStorage.getItem("doctors")) || [];
+          const name = document.getElementById("doctorName").value.trim();
+          const specialty = document.getElementById("doctorSpecialty").value.trim();
+          const clinic = document.getElementById("doctorClinic").value;
+
+          doctors.push({ name, specialty, clinic, slots: "" });
+          localStorage.setItem("doctors", JSON.stringify(doctors));
+          alert("Yangi shifokor tizimga qo‘shildi!");
+          this.reset();
+          updateDashboardUI();
+        });
+
+        // Shifokor jadvalini (slotlarini) yangilash
+        document.getElementById("formUpdateSchedule").addEventListener("submit", function(e) {
+          e.preventDefault();
+          const doctors = JSON.parse(localStorage.getItem("doctors")) || [];
+          const selectedDocName = document.getElementById("scheduleDoctor").value;
+          const newSlots = document.getElementById("scheduleTime").value.trim();
+
+          const docIdx = doctors.findIndex(d => d.name === selectedDocName);
+          if (docIdx !== -1) {
+            doctors[docIdx].slots = newSlots;
+            localStorage.setItem("doctors", JSON.stringify(doctors));
+            alert(`${selectedDocName} jadvali muvaffaqiyatli yangilandi!`);
+            this.reset();
+            updateDashboardUI();
+          }
+        });
+
+        // Dastlabki yuklashda UI'ni chizish
+        updateDashboardUI();
+      });
+    </script>
+  </body>
+</html>

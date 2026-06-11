@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" fill="none">
+  <rect width="800" height="480" rx="32" fill="url(#g1)"/>
+  <path d="M230 320h340v28H230z" fill="rgba(255,255,255,0.35)"/>
+  <path d="M260 176h60v172h-60zM480 176h60v172h-60z" fill="rgba(255,255,255,0.4)"/>
+  <rect x="348" y="128" width="104" height="220" rx="12" fill="rgba(255,255,255,0.8)"/>
+  <path d="M390 214h20v-40h22v-18h-22v-22h-20v22h-22v18h22z" fill="#1d7fe8"/>
+  <text x="400" y="366" text-anchor="middle" fill="#0f1b2d" font-size="28" font-family="Inter, Arial">Med Clinic</text>
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#e7f2ff"/>
+      <stop offset="1" stop-color="#c7e6ff"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+

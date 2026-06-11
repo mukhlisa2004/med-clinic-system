@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ADMIN ONLY – Med Clinic admin dashboard</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="page">
+    <header class="top-nav">
+      <div class="top-nav-inner">
+        <div class="brand">
+          <div class="brand-logo">MC</div>
+          <div>
+            <div class="brand-text-title">Med Clinic – Admin</div>
+            <div class="brand-text-sub">System control center</div>
+          </div>
+        </div>
+        <nav class="nav-links">
+          <a href="./admin-dashboard.html" class="active">Admin dashboard</a>
+        </nav>
+        <div class="lang-switcher">
+          <a href="../uz/admin-dashboard.html">UZ</a>
+          <a href="../en/admin-dashboard.html" class="active">EN</a>
+          <a href="../ru/admin-dashboard.html">RU</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <section class="section">
+        <div class="admin-banner">
+          <div>
+            <span class="admin-label">ADMIN ONLY</span> – This page is intended
+            exclusively for system administrators.
+          </div>
+          <span>User‑facing pages never show this navigation.</span>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total patients</div>
+            <div class="stat-value">1 248</div>
+            <div class="stat-chip">+32 in last 24h</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Treated patients</div>
+            <div class="stat-value">968</div>
+            <div class="stat-chip">78% completion</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total rooms</div>
+            <div class="stat-value">64</div>
+            <div class="stat-chip">Standard, Comfort, VIP</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Occupied rooms</div>
+            <div class="stat-value">41</div>
+            <div class="stat-chip">64% occupancy</div>
+          </div>
+        </div>
+
+        <div class="admin-layout" style="margin-top: 1.5rem">
+          <div>
+            <div class="card">
+              <h2 class="card-title">Add clinics, services, doctors</h2>
+              <div class="admin-forms-grid">
+                <div>
+                  <div class="field">
+                    <label>New clinic name</label>
+                    <div class="field-input">Ex: Digital Health Center</div>
+                  </div>
+                  <div class="field">
+                    <label>Location</label>
+                    <div class="field-input">District, city, address</div>
+                  </div>
+                  <button class="btn btn-primary" style="margin-top: 0.6rem">
+                    Add clinic (UI only)
+                  </button>
+                </div>
+                <div>
+                  <div class="field">
+                    <label>New service name</label>
+                    <div class="field-input">
+                      Ex: Online cardiology consultation
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label>Assigned clinic</label>
+                    <div class="field-input">One of existing clinics</div>
+                  </div>
+                  <button class="btn btn-outline" style="margin-top: 0.6rem">
+                    Add service (UI only)
+                  </button>
+                </div>
+                <div>
+                  <div class="field">
+                    <label>New doctor full name</label>
+                    <div class="field-input">Ex: Azizbek Aliyev</div>
+                  </div>
+                  <div class="field">
+                    <label>Specialty</label>
+                    <div class="field-input">
+                      Cardiologist, therapist, pediatrician…
+                    </div>
+                  </div>
+                  <button class="btn btn-outline" style="margin-top: 0.6rem">
+                    Add doctor (UI only)
+                  </button>
+                </div>
+                <div>
+                  <div class="field">
+                    <label>Visit day and time</label>
+                    <div class="field-input">Date and 15‑min slots</div>
+                  </div>
+                  <button class="btn btn-primary" style="margin-top: 1.15rem">
+                    Update schedule (UI only)
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top: 1.2rem">
+              <h2 class="card-title">View booked appointments</h2>
+              <table class="table-like">
+                <thead>
+                  <tr>
+                    <th>Patient</th>
+                    <th>Clinic</th>
+                    <th>Doctor</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Malika Saidova</td>
+                    <td>Sunrise Diagnostic</td>
+                    <td>D. Qodirova</td>
+                    <td>09:15–09:30</td>
+                    <td><span class="tag">Confirmed</span></td>
+                  </tr>
+                  <tr>
+                    <td>Bekzod Jalolov</td>
+                    <td>Premium Cardio</td>
+                    <td>A. Islomov</td>
+                    <td>10:00–10:15</td>
+                    <td><span class="tag-warning">Pending</span></td>
+                  </tr>
+                  <tr>
+                    <td>Zarnigor Rasulova</td>
+                    <td>NeoVision</td>
+                    <td>S. Rustamova</td>
+                    <td>11:30–11:45</td>
+                    <td><span class="tag-danger">Cancelled</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside>
+            <div class="card">
+              <h2 class="card-title">Booked slots by doctor</h2>
+              <table class="table-like">
+                <thead>
+                  <tr>
+                    <th>Doctor</th>
+                    <th>Clinic</th>
+                    <th>Booked slots</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>D. Qodirova</td>
+                    <td>Sunrise Diagnostic</td>
+                    <td>09:00, 09:30, 11:00</td>
+                  </tr>
+                  <tr>
+                    <td>A. Islomov</td>
+                    <td>Premium Cardio</td>
+                    <td>10:15, 10:45</td>
+                  </tr>
+                  <tr>
+                    <td>N. Rahimova</td>
+                    <td>Harmony Mental Health</td>
+                    <td>14:00, 14:15, 15:00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card" style="margin-top: 1.2rem">
+              <h2 class="card-title">Quick overview</h2>
+              <div class="field">
+                <label>Clinics status</label>
+                <div class="field-input">8 active clinics</div>
+              </div>
+              <div class="field">
+                <label>Active services</label>
+                <div class="field-input">80 unique services</div>
+              </div>
+              <div class="field">
+                <label>Active doctors</label>
+                <div class="field-input">120+ doctors</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <div class="page-footer-inner">
+        <span>© Med Clinic admin console. All rights reserved.</span>
+        <span>Language: English</span>
+      </div>
+    </footer>
+  </body>
+</html>
+
+
