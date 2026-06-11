@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Palatalar – Standard, Comfort, VIP</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      .rooms-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+      }
+      .room-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.5rem;
+      }
+      .room-type {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--text-main);
+      }
+      .room-pill {
+        background-color: var(--primary-soft);
+        color: var(--primary);
+        padding: 0.2rem 0.6rem;
+        border-radius: 9999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+      .room-facilities {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        margin-bottom: 1rem;
+        min-height: 40px;
+      }
+      .room-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid var(--border-color);
+        padding-top: 0.75rem;
+        margin-bottom: 1rem;
+        font-size: 0.85rem;
+      }
+      .room-price {
+        font-weight: 700;
+        color: var(--primary);
+      }
+      .booking-form-overlay {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+      }
+      .booking-modal {
+        background: white;
+        padding: 1.5rem;
+        border-radius: var(--radius);
+        max-width: 400px;
+        width: 100%;
+        box-shadow: var(--shadow);
+      }
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body class="page">
+    <header class="top-nav">
+      <div class="top-nav-inner">
+        <a href="./index.html" class="brand">
+          <div class="brand-logo">MC</div>
+          <div>
+            <div class="brand-text-title">Med Clinic</div>
+            <div class="brand-text-sub">Raqamli tibbiyot ekotizimi</div>
+          </div>
+        </a>
+        <nav class="nav-links">
+          <a href="./index.html">Klinikalar</a>
+          <a href="./rooms.html" class="active">Palatalar</a>
+          <a href="./appointment.html">Onlayn qabul</a>
+          <a href="./contact.html">Aloqa</a>
+          <a href="./profile.html" id="navProfileLink" style="font-weight: 600; color: var(--primary);">Profilim</a>
+        </nav>
+        
+        <div class="lang-switcher">
+          <a href="#" class="active">UZ</a>
+          <a href="#">EN</a>
+          <a href="#">RU</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <section class="section">
+        <h1 class="section-title">Mavjud shifoxona palatalari</h1>
+        <p class="section-subtitle">O'zingizga qulay sharoitga ega palatani onlayn band qiling</p>
+
+        <div class="rooms-grid">
+          <article class="card">
+            <div class="room-card-header">
+              <div class="room-type">Standard palata</div>
+              <span class="room-pill">Hamyonbop qulaylik</span>
+            </div>
+            <p class="room-facilities">
+              Asosiy tibbiy yotoq, tibbiy yordam chaqirish tugmasi, umumiy sanuzel, Wi-Fi va har kunlik shifokor ko'rigi.
+            </p>
+            <div class="room-meta">
+              <span>Kapasitet: 1 bemor</span>
+              <span class="room-price">250 000 so‘m / kun</span>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="openBookingModal('Standard palata', 250000)">Palatani band qilish</button>
+          </article>
+
+          <article class="card">
+            <div class="room-card-header">
+              <div class="room-type">Comfort palata</div>
+              <span class="room-pill">Oila bilan qolish</span>
+            </div>
+            <p class="room-facilities">
+              Keng xona, qulay tibbiy to‘shak, alohida sanuzel, hamroh uchun divan, Wi‑Fi, muzlatgich va televizor.
+            </p>
+            <div class="room-meta">
+              <span>Kapasitet: 1 bemor + 1 hamroh</span>
+              <span class="room-price">550 000 so‘m / kun</span>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="openBookingModal('Comfort palata', 550000)">Palatani band qilish</button>
+          </article>
+
+          <article class="card">
+            <div class="room-card-header">
+              <div class="room-type">VIP palata</div>
+              <span class="room-pill">Maksimal shinamlik</span>
+            </div>
+            <p class="room-facilities">
+              Shaxsiy mini-ofis, mehmonlar zonasi, alohida ovqatlanish joyi, keng aqlli yotoq va shaxsiy hamshira xizmati.
+            </p>
+            <div class="room-meta">
+              <span>Kapasitet: 1 bemor + 2 hamroh</span>
+              <span class="room-price">900 000 so‘m / kun</span>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="openBookingModal('VIP palata', 900000)">Palatani band qilish</button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div id="bookingModal" class="booking-form-overlay hidden">
+      <div class="booking-modal">
+        <h3 id="modalRoomTitle" style="margin-bottom: 1rem; font-size: 1.2rem; border-left: 4px solid var(--primary); padding-left: 0.5rem;">Palata</h3>
+        <form id="roomBookingForm">
+          <input type="hidden" id="modalRoomName" />
+          <input type="hidden" id="modalRoomPrice" />
+          
+          <div class="field">
+            <label for="bookDateFrom">Kelish sanasi</label>
+            <input type="date" id="bookDateFrom" class="field-input" required />
+          </div>
+          <div class="field">
+            <label for="bookDays">Necha kunga (Kun hisobida)</label>
+            <input type="number" id="bookDays" class="field-input" min="1" max="30" value="1" required />
+          </div>
+          
+          <div style="display: flex; gap: 0.5rem; margin-top: 1.5rem;">
+            <button type="submit" class="btn btn-primary" style="flex: 1;">Tasdiqlash</button>
+            <button type="button" class="btn btn-outline" style="flex: 1;" onclick="closeModal()">Yopish</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer class="page-footer">
+      <div class="page-footer-inner">
+        <span>© Med Clinic platformasi. Barcha huquqlar himoyalangan.</span>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // Navbarda foydalanuvchi holatini tekshirish
+        const isLoggedIn = localStorage.getItem('isLoggedIn');
+        const profileLink = document.getElementById('navProfileLink');
+        if (isLoggedIn === 'true' && profileLink) {
+          const user = JSON.parse(localStorage.getItem('medClinicUser')) || {};
+          if (user.name) {
+            profileLink.textContent = `Profilim (${user.name})`;
+          }
+        }
+
+        // Bugungi sanani hisoblash (o'tgan kunlarni tanlamaslik uchun)
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('bookDateFrom').min = today;
+      });
+
+      const modal = document.getElementById('bookingModal');
+      const rNameInput = document.getElementById('modalRoomName');
+      const rPriceInput = document.getElementById('modalRoomPrice');
+      const rTitle = document.getElementById('modalRoomTitle');
+
+      // Modalni ochish
+      window.openBookingModal = function(roomName, price) {
+        const isLoggedIn = localStorage.getItem('isLoggedIn');
+        if (!isLoggedIn || isLoggedIn !== 'true') {
+          alert("Palatani band qilish uchun iltimos, avval tizimga kiring!");
+          window.location.href = "./login.html";
+          return;
+        }
+
+        // Foydalanuvchi pasportini tekshirish
+        const user = JSON.parse(localStorage.getItem('medClinicUser')) || {};
+        if (!user.passport) {
+          alert("Palata band qilishdan oldin, profilingizga kirib Pasport ma'lumotlaringizni to'ldiring va saqlang!");
+          window.location.href = "./profile.html";
+          return;
+        }
+
+        rNameInput.value = roomName;
+        rPriceInput.value = price;
+        rTitle.textContent = `${roomName}ni band qilish`;
+        modal.classList.remove('hidden');
+      };
+
+      // Modalni yopish
+      window.closeModal = function() {
+        modal.classList.add('hidden');
+        document.getElementById('roomBookingForm').reset();
+      };
+
+      // Formani topshirish (Submit)
+      document.getElementById('roomBookingForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const user = JSON.parse(localStorage.getItem('medClinicUser'));
+        const dateFrom = document.getElementById('bookDateFrom').value;
+        const days = parseInt(document.getElementById('bookDays').value);
+        const roomName = rNameInput.value;
+        const pricePerDay = parseInt(rPriceInput.value);
+        
+        const totalAmount = pricePerDay * days;
+
+        const newRoomBooking = {
+          id: 'ROOM-' + Date.now(),
+          passport: user.passport,
+          roomType: roomName,
+          startDate: dateFrom,
+          duration: days,
+          totalPrice: totalAmount,
+          status: 'Tasdiqlangan'
+        };
+
+        // LocalStorage ga saqlash
+        const roomBookingsList = JSON.parse(localStorage.getItem('roomBookingsList')) || [];
+        roomBookingsList.push(newRoomBooking);
+        localStorage.setItem('roomBookingsList', JSON.stringify(roomBookingsList));
+
+        alert(`Palata muvaffaqiyatli band qilindi!\nUmumiy summa: ${totalAmount.toLocaleString()} so'm.\nMa'lumotlarni shaxsiy kabinetda ko'rishingiz mumkin.`);
+        closeModal();
+      });
+    </script>
+  </body>
+</html>

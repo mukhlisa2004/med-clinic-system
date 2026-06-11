@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kirish – Med Clinic</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      .auth-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 80vh;
+      }
+      .auth-card {
+        width: 100%;
+        max-width: 400px;
+      }
+    </style>
+  </head>
+  <body class="page">
+    <header class="top-nav">
+      <div class="top-nav-inner">
+        <a href="./index.html" class="brand">
+          <div class="brand-logo">MC</div>
+          <div>
+            <div class="brand-text-title">Med Clinic</div>
+            <div class="brand-text-sub">Raqamli tibbiyot ekotizimi</div>
+          </div>
+        </a>
+        <nav class="nav-links">
+          <a href="./index.html">Bosh sahifa</a>
+          <a href="./signup.html">Ro‘yxatdan o‘tish</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <div class="auth-wrapper">
+        <article class="card auth-card">
+          <div style="text-align: center; margin-bottom: 1.5rem;">
+            <h1 class="card-title" style="font-size: 1.5rem;">Xush kelibsiz!</h1>
+            <p class="section-subtitle">Hisobingizga kiring</p>
+          </div>
+
+          <form id="loginForm">
+            <div class="field" style="margin-bottom: 1rem;">
+              <label>Telefon raqam</label>
+              <input type="tel" id="loginPhone" class="field-input" required placeholder="+998..." />
+            </div>
+            <div class="field" style="margin-bottom: 1.5rem;">
+              <label>Parol</label>
+              <input type="password" id="loginPass" class="field-input" required placeholder="********" />
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Kirish</button>
+          </form>
+
+          <div style="margin-top: 1.5rem; text-align: center; font-size: 0.9rem; color: var(--text-muted);">
+            Hali hisobingiz yo‘qmi? <a href="./signup.html" style="color: var(--primary); font-weight: 600;">Ro‘yxatdan o‘tish</a>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <script>
+      document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const phone = document.getElementById('loginPhone').value;
+        const pass = document.getElementById('loginPass').value;
+        
+        // LocalStorage dan user ma'lumotini olish
+        const storedUser = localStorage.getItem('medClinicUser');
+        
+        if (storedUser) {
+          const user = JSON.parse(storedUser);
+          if (user.phone === phone && user.password === pass) {
+            localStorage.setItem('isLoggedIn', 'true');
+            window.location.href = './profile.html';
+          } else {
+            alert("Telefon raqam yoki parol noto'g'ri!");
+          }
+        } else {
+          alert("Foydalanuvchi topilmadi. Iltimos, ro'yxatdan o'ting.");
+        }
+      });
+    </script>
+  </body>
+</html>

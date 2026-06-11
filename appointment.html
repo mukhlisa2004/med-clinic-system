@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Onlayn qabul – 15 daqiqalik bron tizimi</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      /* Qo'shimcha CSS interaktivlik uchun */
+      .slot {
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .slot:not(.booked):not(.selected):hover {
+        border-color: var(--primary);
+        background-color: var(--primary-soft);
+      }
+      .slot.selected {
+        background-color: var(--primary);
+        color: white;
+        border-color: var(--primary);
+        font-weight: bold;
+        transform: scale(1.05);
+      }
+      .field-input[readonly] {
+        background-color: #f3f4f6;
+        color: #6b7280;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .form-grid {
+        margin-bottom: 1.5rem;
+      }
+      /* ID karta validatsiyasi uchun vizual belgi */
+      .field-input.valid {
+        border-color: #10b981;
+      }
+      .field-input.invalid {
+        border-color: #ef4444;
+      }
+    </style>
+  </head>
+  <body class="page">
+    <header class="top-nav">
+      <div class="top-nav-inner">
+        <a href="./index.html" class="brand">
+          <div class="brand-logo">MC</div>
+          <div>
+            <div class="brand-text-title">Med Clinic</div>
+            <div class="brand-text-sub">Raqamli tibbiyot ekotizimi</div>
+          </div>
+        </a>
+        <nav class="nav-links">
+          <a href="./index.html">Klinikalar</a>
+          <a href="./rooms.html">Palatalar</a>
+          <a href="./appointment.html">Onlayn qabul</a>
+          <a href="./contact.html">Aloqa</a>
+          <a href="./profile.html" id="navProfileLink" style="font-weight: 600; color: var(--primary);">Profilim</a>
+        </nav>
+        
+        <div class="lang-switcher">
+          <a href="#" class="active">UZ</a>
+          <a href="#">EN</a>
+          <a href="#">RU</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Onlayn qabulni bron qilish</h1>
+            <p class="section-subtitle">
+              Qabul 15 daqiqalik bloklar bo‘yicha tashkil etiladi. Iltimos, ma'lumotlarni to'ldiring.
+            </p>
+          </div>
+          <span class="badge-pill" id="statusBadge">Jarayon boshlanmoqda</span>
+        </div>
+
+        <div class="card">
+          <div class="steps">
+            <span class="step">1. Klinika</span>
+            <span class="step">2. Xizmat & Shifokor</span>
+            <span class="step">3. Shaxsiy ma'lumot</span>
+            <span class="step">4. Sana & Vaqt</span>
+          </div>
+
+          <form id="bookingForm" onsubmit="event.preventDefault();">
+            <div class="form-grid">
+              <div class="field">
+                <label for="clinicSelect">Klinikani tanlang</label>
+                <select id="clinicSelect" class="field-input">
+                  <option value="" disabled selected>Ro'yxatdan tanlang...</option>
+                  </select>
+              </div>
+
+              <div class="field">
+                <label for="serviceSelect">Xizmatni tanlang</label>
+                <select id="serviceSelect" class="field-input" disabled>
+                  <option value="" disabled selected>Avval klinikani tanlang</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Biriktirilgan Shifokor</label>
+                <input type="text" id="doctorInput" class="field-input" readonly placeholder="Xizmat tanlanganda chiqadi" />
+              </div>
+
+              <div class="field">
+                <label for="passportInput">Pasport / ID seriyasi</label>
+                <input type="text" id="passportInput" class="field-input" placeholder="Masalan: AA 1234567" maxlength="10" />
+                <small style="font-size: 0.7rem; color: #6b7280;">Format: AA1234567 yoki FA 1234567</small>
+              </div>
+
+              <div class="field">
+                <label for="dateInput">Sanani tanlang</label>
+                <input type="date" id="dateInput" class="field-input" />
+              </div>
+
+              <div class="field">
+                <label>Qabul vaqtlari</label>
+                <div class="field-input" style="background: transparent; border: none; padding-left: 0;">
+                  09:00 – 18:00 (15 daqiqalik qabul)
+                </div>
+              </div>
+            </div>
+
+            <div class="field" id="slotsContainer" style="margin-top: 1rem; display: none;">
+              <label>Bo'sh vaqtni tanlang (15 daqiqa): <span id="selectedTimeDisplay" style="color: var(--primary); font-weight: bold;"></span></label>
+              <div class="slots-grid" id="slotsGrid">
+                </div>
+            </div>
+
+            <div class="appointment-actions" style="margin-top: 2rem; border-top: 1px solid #e5e7eb; padding-top: 1rem;">
+              <button type="button" id="btnBook" class="btn btn-primary" disabled>Qabulni bron qilish</button>
+              <button type="button" id="btnEdit" class="btn btn-outline hidden">Sana/vaqtni o‘zgartirish</button>
+              <button type="button" id="btnCancel" class="btn btn-danger hidden">Bekor qilish</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <div class="page-footer-inner">
+        <span>© Med Clinic platformasi. Barcha huquqlar himoyalangan.</span>
+        <span>Til: O‘zbekcha</span>
+      </div>
+    </footer>
+
+    <script>
+      // 1. MA'LUMOTLAR BAZASI (8 ta klinika, xizmatlar va shifokorlar)
+      const data = {
+        "sunrise": {
+          name: "Sunrise Diagnostika Markazi",
+          services: [
+            { name: "Yurak EKG tekshiruvi", doctor: "Dilorom Qodirova" },
+            { name: "Stress-test diagnostikasi", doctor: "Akmal Islomov" },
+            { name: "Kengaytirilgan qon tahlillari", doctor: "Shahnoza Karimova" },
+            { name: "Yurak ultratovush tekshiruvi", doctor: "Sevara Rustamova" },
+            { name: "Arterial bosim monitoringi", doctor: "Iroda Mamasoliyeva" },
+            { name: "Diabet skriningi", doctor: "Kamoliddin Abdullayev" },
+            { name: "Lipid profili tahlili", doctor: "Zafar Sharipov" },
+            { name: "O‘pka funksiyasi testi", doctor: "Nodira Raximova" },
+            { name: "Profilaktik yurak ko‘rigi", doctor: "Farruh Bozorov" },
+            { name: "Reabilitatsiya rejasini tuzish", doctor: "Laylo Xudoyberdiyeva" }
+          ]
+        },
+        "citycare": {
+          name: "City Care Oilaviy Klinikasi",
+          services: [
+            { name: "Oilaviy shifokor ko‘rigi", doctor: "Azizillo Hakimov" },
+            { name: "Bolalar vaksinatsiyasi", doctor: "Malika Sobirova" },
+            { name: "Umumiy terapevt ko‘rigi", doctor: "Nodirbek Yusupov" },
+            { name: "Homiladorlikni kuzatish", doctor: "Dilfuza Aliyeva" },
+            { name: "Surunkali kasalliklar boshqaruvi", doctor: "Javlon Tursunov" },
+            { name: "Ovqatlanish bo‘yicha maslahat", doctor: "Barno Eshmatova" },
+            { name: "Uy sharoitida ko‘rik", doctor: "Mobil Brigada 1" },
+            { name: "Telekonsultatsiya", doctor: "Botir Qosimov" },
+            { name: "Sog‘lom turmush dasturi", doctor: "Dildora Karimova" },
+            { name: "Reabilitatsiya rejalashtirish", doctor: "Sanjar Valiyev" }
+          ]
+        },
+        "premium": {
+          name: "Premium Cardio Klinikasi",
+          services: [
+            { name: "Yurak MRT", doctor: "Prof. Zokirov" },
+            { name: "Koronar KT", doctor: "Dr. Stiv Jonson" },
+            { name: "Stress-ehokardiyografiya", doctor: "Nargiza Po'latova" },
+            { name: "Yurak ritmini 24 soat kuzatish", doctor: "Rustam Ahmedov" },
+            { name: "Arterial bosim monitoringi", doctor: "Feruza Umarova" },
+            { name: "Yurak jarrohligi maslahati", doctor: "Dr. Bekzod Sh." },
+            { name: "Yurak reabilitatsiyasi", doctor: "Olimjon Nurmatov" },
+            { name: "Antiaritmik terapiya", doctor: "Saida Mirzayeva" },
+            { name: "Shuntlashdan keyingi kuzatuv", doctor: "Kardiologlar kengashi" },
+            { name: "Yurak xavflilik bahosi", doctor: "Sunnatillo Rahimov" }
+          ]
+        },
+        "pediatric": {
+            name: "Pediatric Hope Markazi",
+            services: [
+                { name: "Neonatologiya ko‘rigi", doctor: "Gulnoza Saidova" },
+                { name: "Bolalar nevrologiyasi", doctor: "Shavkat Mirziyoyev (ada)" }, 
+                { name: "Nutq terapevti", doctor: "Zamira Xo'jayeva" },
+                { name: "Rivojlanish skriningi", doctor: "Lola Tursunova" },
+                { name: "Bolalar allergologiyasi", doctor: "Jamshid Kenjayev" },
+                { name: "Bolalar gastroenterologiyasi", doctor: "Nodira Alimova" },
+                { name: "Bolalar kardiologiyasi", doctor: "Bahodir Zokirov" },
+                { name: "Bolalar psixologi", doctor: "Zuhra Akramova" },
+                { name: "Erta aralashuv dasturi", doctor: "Pediatrlar guruhi" },
+                { name: "Maktabgacha tibbiy tayyorgarlik", doctor: "Shifokor Valijonov" }
+            ]
+        },
+        "neovision": {
+            name: "NeoVision Ko‘z Klinikasi",
+            services: [
+                { name: "Lazer ko‘rish tuzatish", doctor: "Dr. Ismatov" },
+                { name: "Katarakta diagnostikasi", doctor: "Nilufar Qosimova" },
+                { name: "Glaukoma nazorati", doctor: "Sardor Rahmonov" },
+                { name: "Retina tomografiyasi", doctor: "Yulduz Usmonova" },
+                { name: "Bolalar ko‘rish skriningi", doctor: "Dilshod Karimov" },
+                { name: "Kompyuter ko‘ruv sindromi", doctor: "Oftalmolog Li" },
+                { name: "Kontakt linzalar tanlash", doctor: "Hamshira Nargiza" },
+                { name: "Ko‘rish gigiyenasi", doctor: "Dr. Saidov" },
+                { name: "Ko‘z jarrohligi maslahati", doctor: "Prof. Davronov" },
+                { name: "Operatsiya oldi ko‘rik", doctor: "Anesteziolog Kim" }
+            ]
+        },
+        "ortholine": {
+            name: "OrthoLine Ortopediya Markazi",
+            services: [
+                { name: "Bo‘g‘im MRT tekshiruvi", doctor: "Dr. Suyakov" },
+                { name: "Sport jarohatlari", doctor: "Tevmatolog Ali" },
+                { name: "Reabilitatsiya mashg‘ulotlari", doctor: "Trener Igor" },
+                { name: "Umurtqa pog‘onasi tekshiruvi", doctor: "Vertebrolog Aziza" },
+                { name: "Ortopedik insole tanlash", doctor: "Texnik usta Valiy" },
+                { name: "Suyak zichligi o‘lchovi", doctor: "Rentgenolog Ziyoda" },
+                { name: "Travmatolog ko‘rigi", doctor: "Dr. Qudratov" },
+                { name: "Bo‘g‘im inʼyektsiyasi", doctor: "Dr. Sobirov" },
+                { name: "Protezlashga tayyorgarlik", doctor: "Texnik guruh" },
+                { name: "Yassi oyoqlik diagnostikasi", doctor: "Podolog Murod" }
+            ]
+        },
+        "harmony": {
+            name: "Harmony Mental Health Markazi",
+            services: [
+                { name: "Individual psixoterapiya", doctor: "Psixolog Aziza" },
+                { name: "Oilaviy maslahat", doctor: "Dr. Rustamov" },
+                { name: "Ish stressini boshqarish", doctor: "Kouching guruhi" },
+                { name: "Uyqu gigiyenasi", doctor: "Somnolog Ibrohim" },
+                { name: "Tashvish buzilishlari", doctor: "Psixiatr Lola" },
+                { name: "Depressiya baholash", doctor: "Dr. Karimov" },
+                { name: "Onlayn psixolog", doctor: "Navbatchi mutaxassis" },
+                { name: "Bolalar psixoterapiyasi", doctor: "Bolalar psixologi" },
+                { name: "Mindfulness treningi", doctor: "Instruktor Yelena" },
+                { name: "Guruh mashg‘uloti", doctor: "Moderator Jamshid" }
+            ]
+        },
+        "smartwomen": {
+            name: "Smart Women Sog‘liq Markazi",
+            services: [
+                { name: "Ginekologik ko‘rik", doctor: "Dr. Nasiba" },
+                { name: "Homiladorlik skriningi", doctor: "UZD mutaxassisi" },
+                { name: "Onkologik tekshiruv", doctor: "Onkoginekolog Ra'no" },
+                { name: "Gormonal holat tahlili", doctor: "Endokrinolog Saida" },
+                { name: "Menopauza boshqaruvi", doctor: "Dr. Feruza" },
+                { name: "Ayollar yurak xavfi", doctor: "Kardiolog Dilorom" },
+                { name: "Onalikka tayyorgarlik", doctor: "Akusher Nargiza" },
+                { name: "Emizikli onalar maslahati", doctor: "Mammolog Gulnora" },
+                { name: "Suyak zichligi tekshiruvi", doctor: "Rentgenolog" },
+                { name: "Sog‘lom turmush dasturi", doctor: "Dietolog Malika" }
+            ]
+        }
+      };
+
+      // 2. DOM ELEMENTLARINI OLISH
+      const clinicSelect = document.getElementById('clinicSelect');
+      const serviceSelect = document.getElementById('serviceSelect');
+      const doctorInput = document.getElementById('doctorInput');
+      const passportInput = document.getElementById('passportInput');
+      const dateInput = document.getElementById('dateInput');
+      const slotsContainer = document.getElementById('slotsContainer');
+      const slotsGrid = document.getElementById('slotsGrid');
+      const selectedTimeDisplay = document.getElementById('selectedTimeDisplay');
+      const btnBook = document.getElementById('btnBook');
+      const btnEdit = document.getElementById('btnEdit');
+      const btnCancel = document.getElementById('btnCancel');
+      const statusBadge = document.getElementById('statusBadge');
+      
+      let selectedSlotElement = null;
+      let selectedTime = null;
+
+      // 3. INITIALIZATION - Klinikalar ro'yxatini to'ldirish
+      window.addEventListener('DOMContentLoaded', () => {
+        // Bugungi sanani minimal sana qilib belgilash
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
+        // Klinikalarni selectga qo'shish
+        for (const [key, value] of Object.entries(data)) {
+          const option = document.createElement('option');
+          option.value = key;
+          option.textContent = value.name;
+          clinicSelect.appendChild(option);
+        }
+      });
+
+      // 4. EVENT LISTENERS
+
+      // Klinika o'zgarganda -> Xizmatlarni yuklash
+      clinicSelect.addEventListener('change', function() {
+        const clinicKey = this.value;
+        const clinicData = data[clinicKey];
+
+        // Xizmatlar selectini tozalash va yoqish
+        serviceSelect.innerHTML = '<option value="" disabled selected>Xizmatni tanlang...</option>';
+        serviceSelect.disabled = false;
+        doctorInput.value = ""; // Doktorni tozalash
+        
+        if (clinicData) {
+          clinicData.services.forEach((service, index) => {
+            const option = document.createElement('option');
+            option.value = index; // Array indeksi orqali topamiz
+            option.textContent = service.name;
+            serviceSelect.appendChild(option);
+          });
+        }
+        checkFormValidity();
+      });
+
+      // Xizmat o'zgarganda -> Shifokorni belgilash
+      serviceSelect.addEventListener('change', function() {
+        const clinicKey = clinicSelect.value;
+        const serviceIndex = this.value;
+        
+        if (clinicKey && serviceIndex !== "") {
+          const doctorName = data[clinicKey].services[serviceIndex].doctor;
+          doctorInput.value = doctorName;
+        }
+        checkFormValidity();
+      });
+
+      // Pasport validatsiyasi
+      passportInput.addEventListener('input', function() {
+        // Katta harfga o'tkazish
+        this.value = this.value.toUpperCase();
+        
+        // Regex: 2 ta harf, ixtiyoriy bo'shliq, 7 ta raqam
+        const passportRegex = /^[A-Z]{2}\s?[0-9]{7}$/;
+        
+        if (passportRegex.test(this.value)) {
+          this.classList.add('valid');
+          this.classList.remove('invalid');
+        } else {
+          this.classList.add('invalid');
+          this.classList.remove('valid');
+        }
+        checkFormValidity();
+      });
+
+      // Sana tanlanganda -> Slotlarni generatsiya qilish
+      dateInput.addEventListener('change', function() {
+        if (this.value) {
+          generateSlots(this.value);
+          slotsContainer.style.display = 'block';
+        } else {
+          slotsContainer.style.display = 'none';
+        }
+        checkFormValidity();
+      });
+
+      // "Bron qilish" tugmasi
+      btnBook.addEventListener('click', function() {
+        // Final validatsiya
+        if (!selectedTime) {
+            alert("Iltimos, vaqtni tanlang!");
+            return;
+        }
+
+        // Muvaffaqiyatli bron
+        statusBadge.textContent = "Bron qilingan";
+        statusBadge.style.backgroundColor = "#ecfdf5";
+        statusBadge.style.color = "#047857";
+
+        // Formani qulflash (Disable inputs)
+        toggleFormState(true);
+
+        // Tugmalarni almashtirish
+        btnBook.classList.add('hidden');
+        btnEdit.classList.remove('hidden');
+        btnCancel.classList.remove('hidden');
+
+        alert(`Muvaffaqiyatli! \n\nKlinika: ${clinicSelect.options[clinicSelect.selectedIndex].text}\nShifokor: ${doctorInput.value}\nSana: ${dateInput.value}\nVaqt: ${selectedTime}\n\nSizni kutamiz!`);
+      });
+
+      // "O'zgartirish" tugmasi
+      btnEdit.addEventListener('click', function() {
+        toggleFormState(false);
+        statusBadge.textContent = "Tahrirlanmoqda...";
+        statusBadge.style.backgroundColor = "#fef3c7";
+        statusBadge.style.color = "#92400e";
+
+        btnBook.classList.remove('hidden');
+        btnEdit.classList.add('hidden');
+        btnCancel.classList.add('hidden');
+      });
+
+      // "Bekor qilish" tugmasi
+      btnCancel.addEventListener('click', function() {
+        if(confirm("Haqiqatan ham bronni bekor qilmoqchimisiz?")) {
+            location.reload(); // Sahifani yangilash eng oson yo'li
+        }
+      });
+
+      // 5. FUNKSIYALAR
+
+      function generateSlots(dateString) {
+        slotsGrid.innerHTML = ''; // Tozalash
+        selectedTime = null;
+        selectedTimeDisplay.textContent = "";
+        btnBook.disabled = true;
+
+        // Ish vaqti: 09:00 dan 18:00 gacha
+        const startHour = 9;
+        const endHour = 18;
+        
+        // Simulyatsiya: Har kuni uchun tasodifiy band vaqtlar
+        // Haqiqiy loyihada bu serverdan keladi
+        const totalSlots = (endHour - startHour) * 4; // har soatda 4 ta 15 min
+        
+        for (let h = startHour; h < endHour; h++) {
+          for (let m = 0; m < 60; m += 15) {
+            const timeStr = `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}`;
+            
+            const slotDiv = document.createElement('div');
+            slotDiv.classList.add('slot');
+            slotDiv.textContent = timeStr;
+
+            // Tasodifiy band qilish (DEMO uchun)
+            // Agar sana bugun bo'lsa va vaqt o'tgan bo'lsa yoki random true bo'lsa -> booked
+            const isBooked = Math.random() < 0.3; // 30% ehtimol bilan band
+            
+            if (isBooked) {
+              slotDiv.classList.add('booked');
+              slotDiv.title = "Bu vaqt band";
+            } else {
+              slotDiv.classList.add('free');
+              // Click event faqat bo'sh joylar uchun
+              slotDiv.addEventListener('click', () => selectSlot(slotDiv, timeStr));
+            }
+
+            slotsGrid.appendChild(slotDiv);
+          }
+        }
+      }
+
+      function selectSlot(element, time) {
+        // Oldingi tanlovni olib tashlash
+        if (selectedSlotElement) {
+          selectedSlotElement.classList.remove('selected');
+        }
+        
+        // Yangisini tanlash
+        element.classList.add('selected');
+        selectedSlotElement = element;
+        selectedTime = time;
+        selectedTimeDisplay.textContent = time;
+        
+        checkFormValidity();
+      }
+
+      function checkFormValidity() {
+        const isClinicSelected = clinicSelect.value !== "";
+        const isServiceSelected = serviceSelect.value !== "";
+        const isPassportValid = /^[A-Z]{2}\s?[0-9]{7}$/.test(passportInput.value.toUpperCase());
+        const isDateSelected = dateInput.value !== "";
+        const isTimeSelected = selectedTime !== null;
+
+        if (isClinicSelected && isServiceSelected && isPassportValid && isDateSelected && isTimeSelected) {
+          btnBook.disabled = false;
+        } else {
+          btnBook.disabled = true;
+        }
+      }
+
+      function toggleFormState(disabled) {
+        clinicSelect.disabled = disabled;
+        serviceSelect.disabled = disabled;
+        passportInput.readOnly = disabled; // inputlar uchun readonly yaxshiroq
+        dateInput.disabled = disabled;
+        
+        // Slotlarni o'chirish (pointer-events)
+        if (disabled) {
+            slotsGrid.style.pointerEvents = 'none';
+            slotsGrid.style.opacity = '0.7';
+        } else {
+            slotsGrid.style.pointerEvents = 'auto';
+            slotsGrid.style.opacity = '1';
+        }
+      }
+      
+document.addEventListener("DOMContentLoaded", () => {
+  const isLoggedIn = localStorage.getItem('isLoggedIn');
+  const profileLink = document.getElementById('navProfileLink');
+  
+  if (profileLink) {
+    if (!isLoggedIn) {
+      // Agar kirmagan bo'lsa -> Login sahifasiga yo'naltirish
+      profileLink.textContent = "Kirish";
+      profileLink.href = "./login.html";
+    } else {
+      // Agar kirgan bo'lsa -> Profilga + foydalanuvchi ismini ko'rsatish (ixtiyoriy)
+      const user = JSON.parse(localStorage.getItem('medClinicUser'));
+      if (user && user.name) {
+         // Masalan: Profilim (Aziz)
+         profileLink.textContent = `Profilim (${user.name})`; 
+        }
+      }
+    }
+    });
+
+    </script>
+  </body>
+</html>

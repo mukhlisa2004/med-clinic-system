@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ro‘yxatdan o‘tish – Med Clinic</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      .auth-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 80vh;
+        padding: 2rem 0;
+      }
+      .auth-card {
+        width: 100%;
+        max-width: 420px;
+      }
+      .validation-list {
+        list-style: none;
+        padding: 0;
+        margin-top: 0.5rem;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+      }
+      .validation-item {
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        margin-bottom: 0.2rem;
+        transition: color 0.3s;
+      }
+      .validation-item.valid {
+        color: #10b981; /* Yashil */
+      }
+      .validation-item::before {
+        content: "•";
+        font-weight: bold;
+      }
+      .validation-item.valid::before {
+        content: "✓";
+      }
+    </style>
+  </head>
+  <body class="page">
+    <header class="top-nav">
+      <div class="top-nav-inner">
+        <a href="./index.html" class="brand">
+          <div class="brand-logo">MC</div>
+          <div>
+            <div class="brand-text-title">Med Clinic</div>
+            <div class="brand-text-sub">Raqamli tibbiyot ekotizimi</div>
+          </div>
+        </a>
+        <nav class="nav-links">
+          <a href="./index.html">Bosh sahifa</a>
+          <a href="./login.html" class="active">Kirish</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <div class="auth-wrapper">
+        <article class="card auth-card">
+          <div style="text-align: center; margin-bottom: 1.5rem;">
+            <h1 class="card-title" style="font-size: 1.5rem;">Ro‘yxatdan o‘tish</h1>
+            <p class="section-subtitle">Yangi hisob yarating va xizmatlardan foydalaning</p>
+          </div>
+
+          <form id="signupForm">
+            <div class="field" style="margin-bottom: 1rem;">
+              <label>Ism</label>
+              <input type="text" id="name" class="field-input" required placeholder="Ismingiz" />
+            </div>
+            <div class="field" style="margin-bottom: 1rem;">
+              <label>Familiya</label>
+              <input type="text" id="surname" class="field-input" required placeholder="Familiyangiz" />
+            </div>
+            <div class="field" style="margin-bottom: 1rem;">
+              <label>Telefon raqam</label>
+              <input type="tel" id="phone" class="field-input" required placeholder="+998 90 123 45 67" value="+998 " />
+            </div>
+            <div class="field" style="margin-bottom: 1rem;">
+              <label>Parol</label>
+              <input type="password" id="password" class="field-input" required placeholder="Parol o'ylab toping" />
+              <ul class="validation-list">
+                <li id="rule-length" class="validation-item">Kamida 8 ta belgi</li>
+                <li id="rule-upper" class="validation-item">Kamida 1 ta katta harf (A-Z)</li>
+                <li id="rule-symbol" class="validation-item">Kamida 1 ta maxsus belgi (!@#$%)</li>
+              </ul>
+            </div>
+            <div class="field" style="margin-bottom: 1.5rem;">
+              <label>Parolni tasdiqlang</label>
+              <input type="password" id="confirmPassword" class="field-input" required placeholder="Parolni qayta kiriting" />
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Ro‘yxatdan o‘tish</button>
+          </form>
+
+          <div style="margin-top: 1.5rem; text-align: center; font-size: 0.9rem; color: var(--text-muted);">
+            Hisobingiz bormi? <a href="./login.html" style="color: var(--primary); font-weight: 600;">Kirish</a>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <script>
+      const passwordInput = document.getElementById('password');
+      const ruleLength = document.getElementById('rule-length');
+      const ruleUpper = document.getElementById('rule-upper');
+      const ruleSymbol = document.getElementById('rule-symbol');
+
+      // Parol validatsiyasi vizualizatsiyasi
+      passwordInput.addEventListener('input', function() {
+        const val = this.value;
+
+        // 1. Uzunlik > 8
+        if (val.length >= 8) ruleLength.classList.add('valid');
+        else ruleLength.classList.remove('valid');
+
+        // 2. Katta harf
+        if (/[A-Z]/.test(val)) ruleUpper.classList.add('valid');
+        else ruleUpper.classList.remove('valid');
+
+        // 3. Maxsus belgi (O'ZGARTIRILDI: Endi barcha belgilarni qabul qiladi)
+        // [^A-Za-z0-9] degani - harf va raqamdan boshqa hamma narsa (belgi) degani
+        if (/[^A-Za-z0-9]/.test(val)) ruleSymbol.classList.add('valid');
+        else ruleSymbol.classList.remove('valid');
+      });
+
+      // Ro'yxatdan o'tish logikasi
+      document.getElementById('signupForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('name').value;
+        const surname = document.getElementById('surname').value;
+        const phone = document.getElementById('phone').value;
+        const pass = passwordInput.value;
+        const confirmPass = document.getElementById('confirmPassword').value;
+
+        // 1. Parollar bir xilligini tekshirish
+        if (pass !== confirmPass) {
+          alert("Parollar mos kelmadi! Ikkala qatorga ham bir xil parol yozing.");
+          return;
+        }
+
+        // 2. Parol talablarini tekshirish (O'ZGARTIRILDI)
+        // Kamida 8 ta belgi, 1 ta katta harf, 1 ta ixtiyoriy belgi
+        if (pass.length < 8 || !/[A-Z]/.test(pass) || !/[^A-Za-z0-9]/.test(pass)) {
+          alert("Parol juda oddiy!\n\nTalablar:\n- Kamida 8 ta belgi\n- Kamida 1 ta KATTA harf\n- Kamida 1 ta belgi (masalan: ! @ # $ % . _ -)");
+          return;
+        }
+
+        // Ma'lumotlarni saqlash (Simulyatsiya)
+        const user = {
+          name: name,
+          surname: surname,
+          phone: phone,
+          password: pass 
+        };
+        
+        localStorage.setItem('medClinicUser', JSON.stringify(user));
+        localStorage.setItem('isLoggedIn', 'true');
+        
+        alert("Muvaffaqiyatli ro'yxatdan o'tdingiz!");
+        window.location.href = './profile.html';
+      });
+    </script>
+  </body>
+</html>
